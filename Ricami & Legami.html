@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Ricami &amp; Legami — Outlet multibrand donna</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hi-fi-b.css" />
+<link rel="stylesheet" href="interactions.css" />
+<script src="image-slot.js"></script>
+</head>
+<body>
+
+<!-- ── ribbon ─────────────────────────────────────────────── -->
+<div class="ribbon">
+  Saldi privati · fino al <em>−70%</em>
+  <span class="timer" id="timer">02 g · 14 h · 22 m</span>
+</div>
+
+<!-- ── utility bar ────────────────────────────────────────── -->
+<div class="utility">
+  <div class="utility-left">Spedizione in Italia · EUR € · IT</div>
+  <div class="utility-right">
+    <a href="#">Servizio clienti</a>
+    <a href="#">Trova il tuo ordine</a>
+    <a href="#">Programma fedeltà</a>
+  </div>
+</div>
+
+<!-- ── header ─────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-left">
+    <button class="iconbtn" aria-label="Menu">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/></svg>
+      Menu
+    </button>
+    <button class="iconbtn" aria-label="Cerca">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+      Cerca
+    </button>
+  </div>
+  <a href="#" class="brand-mark">Ricami <span class="amp">&amp;</span> Legami</a>
+  <div class="header-right">
+    <a href="#">Accedi</a>
+    <a href="#" aria-label="Wishlist">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" style="width:14px;height:14px;vertical-align:-2px"><path d="M8 13.5s-5-3.2-5-7a3 3 0 0 1 5-2.2A3 3 0 0 1 13 6.5c0 3.8-5 7-5 7Z"/></svg>
+    </a>
+    <a href="Carrello.html" class="bag">Borsa <span class="count">2</span></a>
+  </div>
+</header>
+
+<!-- ── main nav ───────────────────────────────────────────── -->
+<nav class="mainnav">
+  <a href="#">Novità</a>
+  <a href="#">Designer</a>
+  <a href="#">Abbigliamento</a>
+  <a href="#">Scarpe</a>
+  <a href="Borse.html">Borse</a>
+  <a href="#">Accessori</a>
+  <a href="#">Gioielli</a>
+  <a href="#">Beauty</a>
+  <a href="#" class="sale">Sale −70%</a>
+  <a href="#">The Edit</a>
+</nav>
+
+<!-- ── hero triptych ──────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-panel hero-primary">
+    <image-slot id="hero-main" placeholder="Hero — campagna primavera/estate · trascina qui la foto"></image-slot>
+    <div class="hero-overlay">
+      <span class="eyebrow">Saldi privati · Primavera Estate 26</span>
+      <h1 class="display">Fino a <em>−70%</em><br/>sui designer<br/>che ami.</h1>
+      <a href="#" class="cta">Acquista ora →</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <image-slot id="hero-just-in" placeholder="Just in · trascina una foto editoriale verticale"></image-slot>
+    <div class="hero-overlay">
+      <span class="eyebrow">Just in</span>
+      <h2 class="display h3">Nuovi arrivi<br/>della settimana</h2>
+      <a href="#" class="cta">Scopri →</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <image-slot id="hero-designer" placeholder="Designer del mese · trascina foto"></image-slot>
+    <div class="hero-overlay">
+      <span class="eyebrow">Designer del mese</span>
+      <h2 class="display h3">Khaite,<br/>The Row<br/>&amp; co.</h2>
+      <a href="#" class="cta">L'edit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── categories ─────────────────────────────────────────── -->
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow muted">Shop per categoria</div>
+      <h2 class="display h2" style="margin-top:8px">Da dove cominciamo?</h2>
+    </div>
+    <a href="#" class="link">Tutte le categorie →</a>
+  </div>
+  <div class="cats">
+    <a href="#" class="cat"><div class="img"><image-slot id="cat-abiti" placeholder="Abiti"></image-slot></div><div class="name">Abiti</div><div class="count">847 pz</div></a>
+    <a href="#" class="cat"><div class="img"><image-slot id="cat-capi" placeholder="Capispalla"></image-slot></div><div class="name">Capispalla</div><div class="count">412 pz</div></a>
+    <a href="#" class="cat"><div class="img"><image-slot id="cat-magl" placeholder="Maglieria"></image-slot></div><div class="name">Maglieria</div><div class="count">628 pz</div></a>
+    <a href="#" class="cat"><div class="img"><image-slot id="cat-pant" placeholder="Pantaloni"></image-slot></div><div class="name">Pantaloni</div><div class="count">534 pz</div></a>
+    <a href="#" class="cat"><div class="img"><image-slot id="cat-borse" placeholder="Borse"></image-slot></div><div class="name">Borse</div><div class="count">1.207 pz</div></a>
+    <a href="#" class="cat"><div class="img"><image-slot id="cat-scarpe" placeholder="Scarpe"></image-slot></div><div class="name">Scarpe</div><div class="count">918 pz</div></a>
+  </div>
+</section>
+
+<!-- ── product grid ───────────────────────────────────────── -->
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow muted">Selezione dell'editore</div>
+      <h2 class="display h2" style="margin-top:8px">Fino a <em>−70%</em>, scelti per te</h2>
+    </div>
+    <div class="sort">Ordina per: <strong style="margin-left:8px;color:var(--ink)">Più venduti ▾</strong></div>
+  </div>
+  <div class="filters">
+    <button class="chip active">Tutto</button>
+    <button class="chip">Abiti</button>
+    <button class="chip">Capispalla</button>
+    <button class="chip">Borse</button>
+    <button class="chip">Scarpe</button>
+    <button class="chip">Sotto € 200</button>
+    <button class="chip">Sotto € 500</button>
+    <button class="chip accent">Solo saldi</button>
+  </div>
+  <div class="grid" id="product-grid">
+    <!-- products injected by script -->
+  </div>
+  <div class="grid-cta">
+    <a href="#" class="btn">Vedi tutti i 2.847 capi</a>
+  </div>
+</section>
+
+<!-- ── brand strip ────────────────────────────────────────── -->
+<section class="brands-dark">
+  <div class="section-head-center">
+    <span class="eyebrow">Designer · A → Z</span>
+    <h2 class="display h2">Oltre <em>800 brand</em> selezionati.</h2>
+  </div>
+  <div class="brand-strip">
+    <a href="#">Max Mara</a>
+    <a href="#">Jil Sander</a>
+    <a href="#">The Row</a>
+    <a href="#">Toteme</a>
+    <a href="#">Khaite</a>
+    <a href="#">Lemaire</a>
+    <a href="#">Acne Studios</a>
+    <a href="#">Ganni</a>
+    <a href="#">Loewe</a>
+    <a href="#">Marni</a>
+    <a href="#">Bottega Veneta</a>
+    <a href="#">Saint Laurent</a>
+  </div>
+  <div class="alphabet">
+    A · B · C · D · E · F · G · H · I · J · K · L · M · N · O · P · Q · R · S · T · U · V · W · X · Y · Z
+  </div>
+</section>
+
+<!-- ── look del momento ───────────────────────────────────── -->
+<section class="section">
+  <div class="section-head-center">
+    <span class="eyebrow muted">Look del momento</span>
+    <h2 class="display h2">Outfit completo, da <em>€ 2.113</em></h2>
+  </div>
+  <div class="look">
+    <div class="look-photo">
+      <image-slot id="look-photo" placeholder="Look completo · modella full-body"></image-slot>
+      <span class="dot" style="top:18%; left:46%"></span>
+      <span class="dot" style="top:38%; left:52%"></span>
+      <span class="dot" style="top:62%; left:38%"></span>
+      <span class="dot" style="top:82%; left:55%"></span>
+    </div>
+    <div class="look-list">
+      <div class="look-item">
+        <div class="look-thumb"><image-slot id="look-1" placeholder=""></image-slot></div>
+        <div>
+          <div class="brand">Toteme</div>
+          <div class="name">Trench oversize in cotone</div>
+          <div class="price"><span class="old">€ 980</span> <span class="new">€ 588</span></div>
+        </div>
+        <button class="add">+ Aggiungi</button>
+      </div>
+      <div class="look-item">
+        <div class="look-thumb"><image-slot id="look-2" placeholder=""></image-slot></div>
+        <div>
+          <div class="brand">The Row</div>
+          <div class="name">Camicia in seta avorio</div>
+          <div class="price"><span class="old">€ 720</span> <span class="new">€ 360</span></div>
+        </div>
+        <button class="add">+ Aggiungi</button>
+      </div>
+      <div class="look-item">
+        <div class="look-thumb"><image-slot id="look-3" placeholder=""></image-slot></div>
+        <div>
+          <div class="brand">Khaite</div>
+          <div class="name">Pantalone wide-leg lana</div>
+          <div class="price"><span class="old">€ 890</span> <span class="new">€ 445</span></div>
+        </div>
+        <button class="add">+ Aggiungi</button>
+      </div>
+      <div class="look-item">
+        <div class="look-thumb"><image-slot id="look-4" placeholder=""></image-slot></div>
+        <div>
+          <div class="brand">Lemaire</div>
+          <div class="name">Borsa Croissant in pelle</div>
+          <div class="price"><span class="old">€ 1.200</span> <span class="new">€ 720</span></div>
+        </div>
+        <button class="add">+ Aggiungi</button>
+      </div>
+      <div class="look-total">
+        <div class="sum">Totale look · <em>€ 2.113</em></div>
+        <a href="Carrello.html" class="btn btn-solid">Aggiungi tutto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── services strip ─────────────────────────────────────── -->
+<section class="services">
+  <div class="service"><div class="icon">i</div><div class="title">Spedizione gratuita</div><div class="copy">Sopra € 200, in tutta Italia</div></div>
+  <div class="service"><div class="icon">ii</div><div class="title">Resi gratuiti</div><div class="copy">Entro 30 giorni dall'acquisto</div></div>
+  <div class="service"><div class="icon">iii</div><div class="title">Autenticità garantita</div><div class="copy">Ogni capo verificato dai buyer</div></div>
+  <div class="service"><div class="icon">iv</div><div class="title">Servizio clienti</div><div class="copy">Lun–Sab · 9-19 · IT / EN</div></div>
+</section>
+
+<!-- ── newsletter ─────────────────────────────────────────── -->
+<section class="newsletter">
+  <span class="eyebrow muted">Newsletter</span>
+  <h2 class="display h2">Iscriviti e ricevi il <em>10%</em><br/>sul primo ordine.</h2>
+  <form class="news-form" onsubmit="event.preventDefault();this.querySelector('input').value='Grazie ✓';">
+    <input type="email" placeholder="la-tua-email@esempio.com" />
+    <button type="submit">Iscriviti →</button>
+  </form>
+</section>
+
+<!-- ── footer ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-intro">
+      <div class="brand-mark" style="font-size:28px; text-align:left">Ricami <span class="amp">&amp;</span> Legami</div>
+      <p>Outlet multibrand donna · oltre 800 designer · spedizione in tutto il mondo · resi gratuiti.</p>
+    </div>
+    <div><h4>Assistenza</h4><ul><li>Aiuto</li><li>Spedizioni</li><li>Resi &amp; rimborsi</li><li>Pagamenti</li><li>Guida alle taglie</li></ul></div>
+    <div><h4>Azienda</h4><ul><li>Chi siamo</li><li>The Edit · magazine</li><li>Sostenibilità</li><li>Lavora con noi</li><li>Press</li></ul></div>
+    <div><h4>Legale</h4><ul><li>Termini di vendita</li><li>Privacy</li><li>Cookie</li><li>Diritti dei consumatori</li></ul></div>
+    <div><h4>Seguici</h4><ul><li>Instagram</li><li>TikTok</li><li>Pinterest</li><li>YouTube</li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Ricami &amp; Legami · Via Italia 61, 103 · 84047 Capaccio-Paestum (SA) · tel. 0828-1995903</div>
+    <div>Visa · MC · Amex · PayPal · Klarna · ApplePay</div>
+  </div>
+</footer>
+
+<!-- ── countdown timer + product grid + tweaks ───────────── -->
+<script>
+// Countdown
+(function() {
+  const target = Date.now() + (2 * 86400 + 14 * 3600 + 22 * 60) * 1000;
+  const el = document.getElementById('timer');
+  function fmt(n) { return String(n).padStart(2,'0'); }
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    const s = Math.floor(diff / 1000) % 60;
+    el.textContent = `${fmt(d)} g · ${fmt(h)} h · ${fmt(m)} m · ${fmt(s)} s`;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// Product grid
+(function() {
+  const products = [
+    { brand:'Max Mara',  name:'Cappotto cammello',         old:1890, sale:945,  pct:50, badge:'Solo 2 rimasti' },
+    { brand:'Jil Sander', name:'Camicia in seta avorio',    old:720,  sale:360,  pct:50, badge:'' },
+    { brand:'Toteme',    name:'Trench oversize',           old:980,  sale:588,  pct:40, badge:'' },
+    { brand:'The Row',   name:'Pantalone sartoriale',      old:1150, sale:690,  pct:40, badge:'Edit' },
+    { brand:'Khaite',    name:'Maglia in cashmere',        old:1420, sale:710,  pct:50, badge:'' },
+    { brand:'Lemaire',   name:'Borsa Croissant pelle',     old:1200, sale:720,  pct:40, badge:'' },
+    { brand:'Acne Studios', name:'Giacca in shearling',    old:2200, sale:1100, pct:50, badge:'' },
+    { brand:'Ganni',     name:'Abito midi a fiori',        old:480,  sale:240,  pct:50, badge:'' },
+    { brand:'Loewe',     name:'Mocassini in pelle',        old:790,  sale:474,  pct:40, badge:'' },
+    { brand:'Marni',     name:'Maxi cardigan a righe',     old:1280, sale:640,  pct:50, badge:'Solo 1 rimasto' },
+  ];
+  const eur = (n) => `€ ${n.toLocaleString('it-IT')}`;
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = products.map((p, i) => `
+    <article class="card">
+      ${p.badge ? `<span class="badge ${p.badge.startsWith('Solo') ? 'sale' : ''}">${p.badge}</span>` : ''}
+      <button class="wish" aria-label="Aggiungi alla wishlist">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 13.5s-5-3.2-5-7a3 3 0 0 1 5-2.2A3 3 0 0 1 13 6.5c0 3.8-5 7-5 7Z"/></svg>
+      </button>
+      <div class="photo"><a href="Prodotto.html"><image-slot id="prod-${i}" placeholder=""></image-slot></a></div>
+      <div class="brand">${p.brand}</div>
+      <a href="Prodotto.html"><div class="name">${p.name}</div></a>
+      <div class="price">
+        <span class="old">${eur(p.old)}</span>
+        <span class="new">${eur(p.sale)}</span>
+        <span class="pct">−${p.pct}%</span>
+      </div>
+    </article>
+  `).join('');
+})();
+
+// Filter chips toggle
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  if (c.classList.contains('accent')) { c.classList.toggle('active'); return; }
+  document.querySelectorAll('.chip:not(.accent)').forEach(x => x.classList.remove('active'));
+  c.classList.add('active');
+}));
+</script>
+
+<!-- ── Tweaks ─────────────────────────────────────────────── -->
+<script>
+(function() {
+  const TWEAKS = /*EDITMODE-BEGIN*/{
+    "accent": "#9C3D2E",
+    "paper": "#F4F1EA",
+    "cols": 5,
+    "darkBrandSection": true
+  }/*EDITMODE-END*/;
+
+  const apply = (k, v) => {
+    if (k === 'accent') document.documentElement.style.setProperty('--accent', v);
+    if (k === 'paper')  document.documentElement.style.setProperty('--paper', v);
+    if (k === 'cols')   document.documentElement.style.setProperty('--cols', v);
+    if (k === 'darkBrandSection') {
+      const sec = document.querySelector('.brands-dark');
+      if (v) {
+        sec.style.background = 'var(--ink)';
+        sec.style.color = 'var(--paper)';
+      } else {
+        sec.style.background = 'var(--paper-2)';
+        sec.style.color = 'var(--ink)';
+      }
+    }
+    TWEAKS[k] = v;
+  };
+  Object.entries(TWEAKS).forEach(([k,v]) => apply(k, v));
+
+  const state = { panelOpen: false, panel: null };
+
+  function ensurePanel() {
+    if (state.panel) return state.panel;
+    const p = document.createElement('div');
+    p.id = 'tweaks-panel';
+    p.style.cssText = `
+      position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+      width: 280px; background: var(--paper); border: 1px solid var(--ink);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      font-family: var(--font-ui); font-size: 12px;
+      padding: 18px 20px 22px;
+    `;
+    p.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+        <strong style="font-size:11px; letter-spacing:0.22em; text-transform:uppercase;">Tweaks</strong>
+        <button id="tw-x" style="background:none; border:none; cursor:pointer; font-size:18px; line-height:1; padding: 0;">×</button>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--mid); margin-bottom: 8px;">Accento</div>
+        <div id="tw-accent" style="display:flex; gap:8px;">
+          ${['#9C3D2E','#1A1714','#6B7A5A','#2E4A6B','#A06B2E'].map(c =>
+            `<button data-c="${c}" style="width:32px;height:32px;border-radius:999px;background:${c};border:2px solid ${c===TWEAKS.accent?'var(--ink)':'transparent'};cursor:pointer;"></button>`
+          ).join('')}
+        </div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--mid); margin-bottom: 8px;">Sfondo</div>
+        <div id="tw-paper" style="display:flex; gap:8px;">
+          ${['#F4F1EA','#FFFFFF','#E9E4D7','#EFEAE0'].map(c =>
+            `<button data-c="${c}" style="width:32px;height:32px;background:${c};border:1px solid ${c===TWEAKS.paper?'var(--ink)':'var(--light)'};cursor:pointer;"></button>`
+          ).join('')}
+        </div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--mid); margin-bottom: 8px;">Colonne griglia</div>
+        <div id="tw-cols" style="display:flex; border: 1px solid var(--ink);">
+          ${[3,4,5,6].map(n =>
+            `<button data-n="${n}" style="flex:1;padding:8px 0;background:${n===TWEAKS.cols?'var(--ink)':'transparent'};color:${n===TWEAKS.cols?'var(--paper)':'var(--ink)'};border:none;cursor:pointer;font-family:inherit;">${n}</button>`
+          ).join('')}
+        </div>
+      </div>
+
+      <div>
+        <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+          <span style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--mid);">Brand section scura</span>
+          <input id="tw-dark" type="checkbox" ${TWEAKS.darkBrandSection?'checked':''} style="width:32px;height:18px;"/>
+        </label>
+      </div>
+    `;
+    document.body.appendChild(p);
+
+    p.querySelector('#tw-x').addEventListener('click', () => {
+      window.parent.postMessage({type:'__edit_mode_dismissed'}, '*');
+    });
+    p.querySelector('#tw-accent').addEventListener('click', (e) => {
+      const c = e.target.dataset.c; if (!c) return;
+      apply('accent', c);
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accent:c}}, '*');
+      p.querySelectorAll('#tw-accent button').forEach(b => b.style.borderColor = b.dataset.c === c ? 'var(--ink)' : 'transparent');
+    });
+    p.querySelector('#tw-paper').addEventListener('click', (e) => {
+      const c = e.target.dataset.c; if (!c) return;
+      apply('paper', c);
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{paper:c}}, '*');
+      p.querySelectorAll('#tw-paper button').forEach(b => b.style.borderColor = b.dataset.c === c ? 'var(--ink)' : 'var(--light)');
+    });
+    p.querySelector('#tw-cols').addEventListener('click', (e) => {
+      const n = parseInt(e.target.dataset.n); if (!n) return;
+      apply('cols', n);
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{cols:n}}, '*');
+      p.querySelectorAll('#tw-cols button').forEach(b => {
+        const active = parseInt(b.dataset.n) === n;
+        b.style.background = active ? 'var(--ink)' : 'transparent';
+        b.style.color = active ? 'var(--paper)' : 'var(--ink)';
+      });
+    });
+    p.querySelector('#tw-dark').addEventListener('change', (e) => {
+      const v = e.target.checked;
+      apply('darkBrandSection', v);
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{darkBrandSection:v}}, '*');
+    });
+
+    state.panel = p;
+    return p;
+  }
+
+  window.addEventListener('message', (ev) => {
+    if (!ev.data) return;
+    if (ev.data.type === '__activate_edit_mode')   { ensurePanel().style.display = 'block'; }
+    if (ev.data.type === '__deactivate_edit_mode') { if (state.panel) state.panel.style.display = 'none'; }
+  });
+  window.parent.postMessage({type:'__edit_mode_available'}, '*');
+})();
+</script>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Sitemap · Ricami &amp; Legami</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hi-fi-b.css" />
+<style>
+  /* ── page base ──────────────────────────────────────────── */
+  body { background: var(--paper); }
+
+  /* ── sticky nav ─────────────────────────────────────────── */
+  .sitemap-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sitemap-nav .brand-mark {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .sitemap-nav .sub {
+    font-style: italic;
+    color: var(--mid);
+    font-size: 13px;
+    margin-left: 12px;
+    font-family: var(--font-display);
+  }
+  .sitemap-nav .links {
+    display: flex;
+    gap: 22px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .sitemap-nav .links a {
+    color: var(--ink-soft);
+    transition: color 150ms ease;
+    padding-bottom: 2px;
+  }
+  .sitemap-nav .links a:hover { color: var(--accent); }
+  .sitemap-nav .links a.active {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* ── page header ─────────────────────────────────────────── */
+  .sitemap-head {
+    padding: 96px 32px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--ink);
+  }
+  .sitemap-head .eyebrow { display: block; margin-bottom: 18px; }
+  .sitemap-head h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 1.02;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  .sitemap-head h1 em { font-style: italic; color: var(--accent); }
+  .sitemap-head .lede {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .sitemap-head .meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .sitemap-head .meta-item {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .sitemap-head .meta-item strong {
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* ── section group ────────────────────────────────────────── */
+  .group {
+    padding: 56px 32px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .group + .group { border-top: 1px solid var(--line); }
+  .group-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    gap: 24px;
+  }
+  .group-head h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 40px;
+    margin: 0;
+    line-height: 1;
+  }
+  .group-head h2 em { font-style: italic; color: var(--accent); }
+  .group-head .desc {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 400px;
+    margin: 0;
+  }
+  .group-head .roman {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* ── card grid ────────────────────────────────────────────── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  /* ── page card ────────────────────────────────────────────── */
+  .card-page {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 200ms ease;
+  }
+  .card-page:hover { transform: translateY(-4px); }
+  .card-page[data-static] { cursor: default; }
+  .card-page[data-static]:hover { transform: none; }
+
+  /* ── thumbnail ────────────────────────────────────────────── */
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    position: relative;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .thumb iframe {
+    width: 1440px;
+    height: 900px;
+    transform: scale(var(--thumb-scale, 0.233));
+    transform-origin: top left;
+    border: none;
+    pointer-events: none;
+    background: var(--paper);
+  }
+
+  /* shimmer while loading */
+  .thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--paper-2) 0%,
+      var(--line) 50%,
+      var(--paper-2) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+    z-index: 1;
+    transition: opacity 300ms ease;
+  }
+  .thumb.loaded::before {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* label tag over thumbnail */
+  .label-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: var(--font-ui);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 3px 8px;
+    z-index: 2;
+  }
+  .label-tag.state      { background: var(--ink);    color: var(--paper); border-color: var(--ink); }
+  .label-tag.wireframe  { background: var(--accent);  color: var(--paper); border-color: var(--accent); }
+
+  /* component thumbnail (no iframe) */
+  .thumb-component {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .thumb-component .comp-icon {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+  .thumb-component .comp-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+  }
+  .thumb-component .comp-inner {
+    text-align: center;
+    padding: 24px;
+  }
+
+  /* ── card meta ───────────────────────────────────────────── */
+  .card-page .name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .card-page .path {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 10px;
+  }
+  .card-page .desc {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ── wireframe card (full-width row) ─────────────────────── */
+  .card-wireframe {
+    flex-direction: row;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .card-wireframe .thumb {
+    flex: 0 0 480px;
+    margin-bottom: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .card-wireframe .wf-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .card-wireframe .name { font-size: 28px; }
+  .card-wireframe .desc { font-size: 16px; margin-top: 14px; max-width: 480px; }
+  .card-wireframe .desc strong {
+    color: var(--ink);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* ── footer ──────────────────────────────────────────────── */
+  .sitemap-footer {
+    border-top: 1px solid var(--ink);
+    padding: 40px 32px;
+    max-width: 1200px;
+    margin: 64px auto 0;
+    text-align: center;
+  }
+  .sitemap-footer .brand-mark { font-size: 22px; margin-bottom: 12px; }
+  .sitemap-footer .tagline {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 auto 24px;
+  }
+  .sitemap-footer .address {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ── responsive ──────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .card-wireframe { flex-direction: column; }
+    .card-wireframe .thumb { flex: none; width: 100%; }
+    .card-wireframe .name { font-size: 22px; }
+  }
+  @media (max-width: 880px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sitemap-nav .links { display: none; }
+    .cards { grid-template-columns: 1fr; }
+    .group-head { flex-direction: column; align-items: flex-start; }
+    .sitemap-head { padding: 48px 20px 32px; }
+    .group { padding: 40px 20px 24px; }
+    .sitemap-footer { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── sticky nav ──────────────────────────────────────────── -->
+<nav class="sitemap-nav" aria-label="Sitemap navigation">
+  <a href="Sitemap.html" class="brand-mark">
+    Ricami <span class="amp">&amp;</span> Legami
+    <span class="sub">— Sitemap</span>
+  </a>
+  <div class="links">
+    <a href="#flow">Flow</a>
+    <a href="#states">Stati</a>
+    <a href="#components">Componenti</a>
+    <a href="#wireframes">Wireframe</a>
+    <a href="Design System.html">Design System ↗</a>
+  </div>
+</nav>
+
+<!-- ── page header ─────────────────────────────────────────── -->
+<header class="sitemap-head">
+  <span class="eyebrow muted">Sitemap · v 1.0 · Maggio 2026</span>
+  <h1>L'<em>indice</em> del progetto.</h1>
+  <p class="lede">
+    Tutte le pagine, gli stati e le interazioni del mock Ricami&nbsp;&amp;&nbsp;Legami
+    in un colpo d'occhio. Clicca una card per aprire la pagina viva.
+  </p>
+  <div class="meta">
+    <div class="meta-item"><strong>10</strong>pagine</div>
+    <div class="meta-item"><strong>3</strong>varianti wireframe</div>
+    <div class="meta-item"><strong>5</strong>componenti globali</div>
+    <div class="meta-item"><strong>1</strong>design system</div>
+  </div>
+</header>
+
+<!-- ── i · flusso d'acquisto ───────────────────────────────── -->
+<section id="flow" class="group">
+  <div class="group-head">
+    <div>
+      <span class="roman">i</span>
+      <h2>Il <em>flusso</em> d'acquisto</h2>
+    </div>
+    <p class="desc">Sei pagine che compongono il percorso completo dal browsing al post-acquisto.</p>
+  </div>
+
+  <div class="cards">
+
+    <a href="Ricami &amp; Legami.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Ricami &amp; Legami.html" loading="lazy" title="Landing page"></iframe>
+        <span class="label-tag">01</span>
+      </div>
+      <div class="name">Landing</div>
+      <div class="path">Ricami &amp; Legami.html</div>
+      <p class="desc">Home page editoriale con hero triptych, categorie, griglia saldi, brand list, look del momento.</p>
+    </a>
+
+    <a href="Borse.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Borse.html" loading="lazy" title="PLP Borse"></iframe>
+        <span class="label-tag">02</span>
+      </div>
+      <div class="name">PLP · Borse</div>
+      <div class="path">Borse.html</div>
+      <p class="desc">Pagina listing con filtri laterali, ordinamento, banner editoriale a metà griglia, paginazione.</p>
+    </a>
+
+    <a href="Prodotto.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Prodotto.html" loading="lazy" title="PDP prodotto"></iframe>
+        <span class="label-tag">03</span>
+      </div>
+      <div class="name">PDP · Dettaglio prodotto</div>
+      <div class="path">Prodotto.html</div>
+      <p class="desc">Galleria 6 immagini, selettori colore/taglia, accordion dettagli, "completa il look", correlati.</p>
+    </a>
+
+    <a href="Carrello.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Carrello.html" loading="lazy" title="Carrello"></iframe>
+        <span class="label-tag">04</span>
+      </div>
+      <div class="name">Carrello</div>
+      <div class="path">Carrello.html</div>
+      <p class="desc">Line items con qty, opzioni regalo, pre-autenticazione, promo applicata, summary sticky.</p>
+    </a>
+
+    <a href="Checkout.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Checkout.html" loading="lazy" title="Checkout"></iframe>
+        <span class="label-tag">05</span>
+      </div>
+      <div class="name">Checkout</div>
+      <div class="path">Checkout.html</div>
+      <p class="desc">Tre step (indirizzo · spedizione · pagamento) con summary sticky e form validation inline.</p>
+    </a>
+
+    <a href="Conferma.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Conferma.html" loading="lazy" title="Conferma ordine"></iframe>
+        <span class="label-tag">06</span>
+      </div>
+      <div class="name">Conferma ordine</div>
+      <div class="path">Conferma.html</div>
+      <p class="desc">Thank-you page con numero ordine, riepilogo, tracking, teaser programma fedeltà.</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── ii · stati & errori ─────────────────────────────────── -->
+<section id="states" class="group">
+  <div class="group-head">
+    <div>
+      <span class="roman">ii</span>
+      <h2>Stati &amp; <em>errori</em></h2>
+    </div>
+    <p class="desc">Le varianti delle pagine quando le cose non sono "happy path": vuoto, esaurito, perduto.</p>
+  </div>
+
+  <div class="cards">
+
+    <a href="Carrello-vuoto.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Carrello-vuoto.html" loading="lazy" title="Carrello vuoto"></iframe>
+        <span class="label-tag state">Stato</span>
+      </div>
+      <div class="name">Carrello vuoto</div>
+      <div class="path">Carrello-vuoto.html</div>
+      <p class="desc">Empty state del carrello con wishlist preview e prodotti del momento.</p>
+    </a>
+
+    <a href="Prodotto-esaurito.html" class="card-page">
+      <div class="thumb">
+        <iframe src="Prodotto-esaurito.html" loading="lazy" title="Prodotto esaurito"></iframe>
+        <span class="label-tag state">Stato</span>
+      </div>
+      <div class="name">Prodotto esaurito</div>
+      <div class="path">Prodotto-esaurito.html</div>
+      <p class="desc">PDP con banner "Esaurito", taglie barrate, form "Avvisami se torna disponibile".</p>
+    </a>
+
+    <a href="404.html" class="card-page">
+      <div class="thumb">
+        <iframe src="404.html" loading="lazy" title="404 Non trovato"></iframe>
+        <span class="label-tag state">Errore</span>
+      </div>
+      <div class="name">404 · Non trovato</div>
+      <div class="path">404.html</div>
+      <p class="desc">Pagina non trovata con search bar, scorciatoie alle sezioni principali, prodotti del momento.</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── iii · componenti & interazioni ──────────────────────── -->
+<section id="components" class="group">
+  <div class="group-head">
+    <div>
+      <span class="roman">iii</span>
+      <h2>Componenti &amp; <em>interazioni</em></h2>
+    </div>
+    <p class="desc">
+      Comportamenti globali condivisi tra tutte le pagine — definiti in
+      <code style="font-family: var(--font-ui); font-size: 13px; background: var(--paper-2); padding: 2px 6px;">interactions.js</code>.
+    </p>
+  </div>
+
+  <div class="cards" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+
+    <div class="card-page" data-static>
+      <div class="thumb-component" style="background: var(--ink); color: var(--paper);">
+        <div class="comp-inner">
+          <div class="comp-icon" style="color: var(--accent-soft);">»</div>
+          <div class="comp-name">Mini cart drawer</div>
+        </div>
+      </div>
+      <div class="name">Mini cart drawer</div>
+      <div class="path">.drawer · .drawer-backdrop</div>
+      <p class="desc">Slide-in da destra, apribile cliccando "Borsa" in header o aggiungendo un capo.</p>
+    </div>
+
+    <div class="card-page" data-static>
+      <div class="thumb-component" style="background: var(--paper-2);">
+        <div class="comp-inner">
+          <div class="comp-icon" style="color: var(--accent);">≡</div>
+          <div class="comp-name">Mega menu</div>
+        </div>
+      </div>
+      <div class="name">Mega menu</div>
+      <div class="path">.megamenu</div>
+      <p class="desc">Hover su Abbigliamento / Designer / Borse → flyout con sotto-categorie e card promo.</p>
+    </div>
+
+    <div class="card-page" data-static>
+      <div class="thumb-component" style="background: var(--paper-2);">
+        <div class="comp-inner">
+          <div class="comp-icon" style="color: var(--accent);">⊕</div>
+          <div class="comp-name">Quick view</div>
+        </div>
+      </div>
+      <div class="name">Quick view modale</div>
+      <div class="path">.qv-overlay · .qv-modal</div>
+      <p class="desc">Hover sulla card di un prodotto → bottone "Quick view" che apre la modale.</p>
+    </div>
+
+    <div class="card-page" data-static>
+      <div class="thumb-component" style="background: var(--ink); color: var(--paper);">
+        <div class="comp-inner">
+          <div class="comp-icon" style="color: var(--accent-soft);">✓</div>
+          <div class="comp-name">Toast</div>
+        </div>
+      </div>
+      <div class="name">Toast notifications</div>
+      <div class="path">window.toast()</div>
+      <p class="desc">Notifiche temporanee in alto a destra · 3 varianti: success / info / error.</p>
+    </div>
+
+    <div class="card-page" data-static>
+      <div class="thumb-component" style="background: var(--paper-2);">
+        <div class="comp-inner">
+          <div class="comp-icon" style="color: var(--accent);">○</div>
+          <div class="comp-name">Cookie banner</div>
+        </div>
+      </div>
+      <div class="name">Cookie banner</div>
+      <div class="path">.cookie-banner</div>
+      <p class="desc">Banner di consenso al primo caricamento · Accetta tutti / Solo tecnici / Personalizza.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── iv · wireframe esplorativi ──────────────────────────── -->
+<section id="wireframes" class="group">
+  <div class="group-head">
+    <div>
+      <span class="roman">iv</span>
+      <h2>Esplorazione &amp; <em>wireframe</em></h2>
+    </div>
+    <p class="desc">Le 3 direzioni esplorate prima di scegliere la versione B (Outlet sale-forward).</p>
+  </div>
+
+  <div class="cards" style="grid-template-columns: 1fr;">
+
+    <a href="index.html" class="card-page card-wireframe">
+      <div class="thumb">
+        <iframe src="index.html" loading="lazy" title="Tre direzioni di landing"></iframe>
+        <span class="label-tag wireframe">Wireframe</span>
+      </div>
+      <div class="wf-body">
+        <div class="name">Tre direzioni di landing</div>
+        <div class="path">index.html</div>
+        <p class="desc">
+          <strong>A · Editoriale classico</strong>
+          Net-a-Porter purest, magazine-style, ampi spazi bianchi.<br><br>
+          <strong>B · Outlet sale-forward</strong>
+          La direzione scelta: hero triptych, ribbon countdown, griglia densa.<br><br>
+          <strong>C · Mobile editorial</strong>
+          Versione mobile con cerchi categoria scrollabili e sticky bottom nav.
+        </p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── footer ─────────────────────────────────────────────── -->
+<footer class="sitemap-footer">
+  <div class="brand-mark">Ricami <span class="amp">&amp;</span> Legami</div>
+  <p class="tagline">
+    Mock e-commerce multibrand donna · outlet style Net-a-Porter · base per il handoff a Claude Code.
+  </p>
+  <div class="address">
+    Via Italia 61, 103 · 84047 Capaccio-Paestum (SA) · tel. 0828-1995903
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ── iframe thumbnail scaling ─────────────────────────────
+     Each iframe is 1440×900 (desktop baseline).
+     We scale it down to fit the .thumb container width.
+     We recalculate on resize so the scale stays correct at
+     every breakpoint without hardcoding a fixed factor.     */
+  function scaleThumbs() {
+    document.querySelectorAll('.thumb').forEach(function (thumb) {
+      var iframe = thumb.querySelector('iframe');
+      if (!iframe) return;
+      var containerW = thumb.offsetWidth;
+      var scale = containerW / 1440;
+      iframe.style.setProperty('--thumb-scale', scale);
+      iframe.style.transform = 'scale(' + scale + ')';
+      /* height of container = containerW * (10/16) */
+      thumb.style.height = (containerW * 10 / 16) + 'px';
+      /* remove aspect-ratio so explicit height drives layout */
+      thumb.style.aspectRatio = 'unset';
+    });
+  }
+
+  /* run once after layout, then on resize */
+  requestAnimationFrame(scaleThumbs);
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(scaleThumbs, 80);
+  });
+
+  /* ── remove shimmer on load ───────────────────────────────*/
+  document.querySelectorAll('.thumb iframe').forEach(function (f) {
+    f.addEventListener('load', function () {
+      f.closest('.thumb').classList.add('loaded');
+    });
+  });
+
+  /* ── active nav link from hash ────────────────────────────*/
+  function setActiveNav() {
+    var hash = window.location.hash || '#flow';
+    document.querySelectorAll('.sitemap-nav .links a').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === hash);
+    });
+  }
+  window.addEventListener('hashchange', setActiveNav);
+
+  /* active link via IntersectionObserver (scroll-based) */
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.sitemap-nav .links a[href^="#"]');
+  if ('IntersectionObserver' in window && sections.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = '#' + entry.target.id;
+          navLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+}());
+</script>
+
+</body>
+</html>

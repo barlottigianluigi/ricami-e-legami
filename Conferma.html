@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Ordine confermato · Ricami &amp; Legami</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hi-fi-b.css" />
+<link rel="stylesheet" href="shop.css" />
+<link rel="stylesheet" href="checkout.css" />
+<link rel="stylesheet" href="interactions.css" />
+<script src="image-slot.js"></script>
+<style>
+  .related .grid { --cols: 4; }
+</style>
+</head>
+<body>
+
+<!-- Minimal chrome -->
+<div class="checkout-chrome">
+  <a href="Ricami &amp; Legami.html" class="back">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><polyline points="9,3 4,8 9,13"/></svg>
+    Continua lo shopping
+  </a>
+  <a href="Ricami &amp; Legami.html" class="brand-mark">Ricami <span class="amp">&amp;</span> Legami</a>
+  <div class="secure"><a href="#" style="color:inherit; border-bottom:1px solid currentColor; padding-bottom:1px;">I miei ordini</a></div>
+</div>
+
+<!-- Confirmation hero -->
+<section class="confirm">
+  <div class="check">✓</div>
+  <span class="eyebrow muted">Grazie Anna,</span>
+  <h1>il tuo ordine<br/>è <em>confermato</em>.</h1>
+  <p class="lede">Ti abbiamo inviato una mail di conferma a <strong style="color:var(--ink)">anna.bianchi@email.it</strong> con tutti i dettagli e il link di tracciamento.</p>
+  <div class="order-no">Numero ordine <strong>#R&amp;L-2026-074821</strong></div>
+
+  <div class="confirm-grid">
+    <div class="confirm-card">
+      <h4>Spedizione a</h4>
+      <div class="copy">
+        Anna Bianchi<br/>
+        Via Manzoni 14<br/>
+        20121 Milano (MI)<br/>
+        Italia
+      </div>
+    </div>
+    <div class="confirm-card">
+      <h4>Consegna prevista</h4>
+      <div class="copy">
+        Lun 25 — Mer 27 Maggio<br/>
+        Standard · SDA<br/>
+        <a href="#" style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 1px; margin-top: 8px; display:inline-block;">Traccia spedizione →</a>
+      </div>
+    </div>
+    <div class="confirm-card">
+      <h4>Metodo di pagamento</h4>
+      <div class="copy">
+        Carta Visa · termina con <strong>4242</strong><br/>
+        Addebito di <strong>€ 1.189</strong> effettuato
+      </div>
+    </div>
+    <div class="confirm-card">
+      <h4>Hai un dubbio?</h4>
+      <div class="copy">
+        Chiama il <strong>0828-1995903</strong><br/>
+        Lun-Sab · 9-19<br/>
+        <a href="#" style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 1px; margin-top: 8px; display:inline-block;">Apri chat con un buyer →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order items -->
+  <div class="confirm-items">
+    <div class="confirm-item">
+      <div class="thumb"><image-slot id="conf-1" placeholder=""></image-slot></div>
+      <div>
+        <div class="brand">Lemaire</div>
+        <div class="name">Croissant medium pelle nera · Medium</div>
+      </div>
+      <div class="price">€ 720</div>
+    </div>
+    <div class="confirm-item">
+      <div class="thumb"><image-slot id="conf-2" placeholder=""></image-slot></div>
+      <div>
+        <div class="brand">Toteme</div>
+        <div class="name">Trench oversize cammello · IT 40</div>
+      </div>
+      <div class="price">€ 588</div>
+    </div>
+  </div>
+
+  <div class="confirm-cta">
+    <a href="Ricami &amp; Legami.html" class="btn btn-solid">Continua lo shopping</a>
+    <a href="#" class="btn">I miei ordini</a>
+  </div>
+
+  <!-- Loyalty + referral -->
+  <div class="confirm-next">
+    <span class="eyebrow muted">A proposito —</span>
+    <h3 class="display">Hai guadagnato <em style="font-style:italic;color:var(--accent)">119 punti</em><br/>nel programma fedeltà.</h3>
+    <p style="font-family: var(--font-display); font-size: 16px; color: var(--ink-soft); max-width: 440px; margin: 12px auto 24px;">
+      Ti mancano <strong style="color:var(--ink)">281 punti</strong> al livello successivo · accesso anticipato ai saldi e drop esclusivi dei designer.
+    </p>
+    <a href="#" class="btn">Scopri Ricami Club →</a>
+  </div>
+</section>
+
+<!-- Continua a esplorare -->
+<section class="section related" style="background: var(--paper-2); padding: 64px 32px;">
+  <div class="section-head-center">
+    <span class="eyebrow muted">Continua a esplorare</span>
+    <h2 class="display h2">Selezionati per te.</h2>
+  </div>
+  <div class="grid" id="conf-related" style="padding: 0 32px; max-width: 1280px; margin: 0 auto;"></div>
+</section>
+
+<!-- Mini footer -->
+<footer style="border-top: 1px solid var(--line); padding: 20px 32px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); display: flex; justify-content: space-between;">
+  <div>© 2026 Ricami &amp; Legami · Via Italia 61, 103 · 84047 Capaccio-Paestum (SA) · tel. 0828-1995903</div>
+  <div>Aiuto · Spedizioni · Resi · Privacy</div>
+</footer>
+
+<script>
+(function() {
+  const related = [
+    { brand:'Khaite', name:'Maglia cashmere', old:1420, sale:710, pct:50 },
+    { brand:'Jil Sander', name:'Camicia seta', old:720, sale:360, pct:50 },
+    { brand:'The Row', name:'Pantalone sartoriale', old:1150, sale:690, pct:40 },
+    { brand:'Loewe', name:'Mocassini pelle', old:790, sale:474, pct:40 },
+  ];
+  const eur = (n) => `€ ${n.toLocaleString('it-IT')}`;
+  document.getElementById('conf-related').innerHTML = related.map((p,i) => `
+    <article class="card">
+      <button class="wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 13.5s-5-3.2-5-7a3 3 0 0 1 5-2.2A3 3 0 0 1 13 6.5c0 3.8-5 7-5 7Z"/></svg></button>
+      <a href="Prodotto.html"><div class="photo"><image-slot id="confr-${i}" placeholder=""></image-slot></div></a>
+      <div class="brand">${p.brand}</div>
+      <a href="Prodotto.html"><div class="name">${p.name}</div></a>
+      <div class="price"><span class="old">${eur(p.old)}</span> <span class="new">${eur(p.sale)}</span> <span class="pct">−${p.pct}%</span></div>
+    </article>
+  `).join('');
+})();
+</script>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

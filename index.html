@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Ricami &amp; Legami — Wireframes landing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@400;500;600&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  html, body { margin: 0; background: #E7E2D6; font-family: 'Inter Tight', system-ui, sans-serif; }
+  .anno-post {
+    position: absolute;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="wf-parts.jsx"></script>
+<script type="text/babel" src="wf-v1.jsx"></script>
+<script type="text/babel" src="wf-v2.jsx"></script>
+<script type="text/babel" src="wf-v3.jsx"></script>
+
+<script type="text/babel">
+const { useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#9C3D2E",
+  "paper": "#F4F1EA",
+  "density": "regular",
+  "showNotes": true
+}/*EDITMODE-END*/;
+
+const ACCENT_OPTIONS = [
+  '#9C3D2E', // terracotta (default)
+  '#1A1714', // ink (mono)
+  '#6B7A5A', // sage
+  '#2E4A6B', // ink blue
+];
+const PAPER_OPTIONS = [
+  '#F4F1EA', // warm cream
+  '#FFFFFF', // pure white
+  '#E9E4D7', // deeper sand
+];
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // push css vars
+  useEffect(() => {
+    document.documentElement.style.setProperty('--accent', t.accent);
+    document.documentElement.style.setProperty('--paper', t.paper);
+    // soft tint of accent (append alpha hex)
+    document.documentElement.style.setProperty('--accent-soft', t.accent + '33');
+  }, [t.accent, t.paper]);
+
+  // toggle notes visibility
+  useEffect(() => {
+    const apply = () => {
+      document.querySelectorAll('.note').forEach(n => {
+        n.style.display = t.showNotes ? '' : 'none';
+      });
+    };
+    apply();
+    const id = setTimeout(apply, 50);
+    return () => clearTimeout(id);
+  }, [t.showNotes, t.density]);
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="hero-intro" title="Ricami & Legami — Landing" subtitle="3 direzioni per un outlet multibrand donna · vibe Net-a-Porter">
+          <DCArtboard id="v1" label="A · Editoriale classico (desktop)" width={1440} height={4900}>
+            <V1Editoriale density={t.density} />
+          </DCArtboard>
+          <DCArtboard id="v2" label="B · Outlet / sale-forward (desktop)" width={1440} height={4500}>
+            <V2Outlet density={t.density} />
+          </DCArtboard>
+          <DCArtboard id="v3" label="C · Mobile editorial" width={414} height={3200}
+            style={{ borderRadius: 36, boxShadow: '0 0 0 8px #1A1714, 0 0 0 10px #888' }}>
+            <V3Mobile />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Tono visivo">
+          <TweakColor label="Accento" value={t.accent} options={ACCENT_OPTIONS}
+            onChange={(v) => setTweak('accent', v)} />
+          <TweakColor label="Sfondo" value={t.paper} options={PAPER_OPTIONS}
+            onChange={(v) => setTweak('paper', v)} />
+        </TweakSection>
+        <TweakSection label="Layout">
+          <TweakRadio label="Densità griglia" value={t.density}
+            options={[{ value:'regular', label:'4 col' }, { value:'dense', label:'5 col' }]}
+            onChange={(v) => setTweak('density', v)} />
+        </TweakSection>
+        <TweakSection label="Vista wireframe">
+          <TweakToggle label="Mostra note" value={t.showNotes}
+            onChange={(v) => setTweak('showNotes', v)} />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

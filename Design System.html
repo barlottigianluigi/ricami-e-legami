@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Design System · Ricami &amp; Legami</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hi-fi-b.css" />
+<link rel="stylesheet" href="shop.css" />
+<link rel="stylesheet" href="interactions.css" />
+<style>
+  body { background: var(--paper); }
+
+  /* sticky nav */
+  .ds-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ds-nav .brand-mark { font-size: 22px; }
+  .ds-nav .links {
+    display: flex; gap: 22px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .ds-nav .links a:hover { color: var(--accent); }
+
+  .ds-wrap {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    max-width: 1240px;
+    margin: 0 auto;
+    gap: 56px;
+    padding: 56px 32px 96px;
+  }
+
+  .ds-side {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .ds-side h4 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0;
+    text-transform: none;
+    margin: 0 0 14px;
+    color: var(--accent);
+  }
+  .ds-side ul { list-style: none; margin: 0 0 20px; padding: 0; }
+  .ds-side li { padding: 6px 0; color: var(--ink-soft); }
+  .ds-side li a:hover { color: var(--accent); }
+
+  .ds-head {
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 56px;
+  }
+  .ds-head h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(48px, 6vw, 88px);
+    margin: 14px 0 20px;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .ds-head h1 em { font-style: italic; color: var(--accent); }
+  .ds-head .lede {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    line-height: 1.5;
+  }
+
+  .ds-section {
+    padding: 32px 0 56px;
+    border-top: 1px solid var(--line);
+  }
+  .ds-section:first-of-type { border-top: none; padding-top: 0; }
+  .ds-section h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 40px;
+    margin: 0 0 8px;
+  }
+  .ds-section h2 em { font-style: italic; color: var(--accent); }
+  .ds-section h2 .num {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--accent);
+    font-size: 28px;
+    margin-right: 14px;
+    font-weight: 400;
+  }
+  .ds-section > .desc {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 0 32px;
+  }
+  .ds-subhead {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 32px 0 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Color swatches */
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .swatch-card {
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .swatch-card .chip {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+  }
+  .swatch-card .body {
+    padding: 12px 14px 14px;
+  }
+  .swatch-card .name {
+    font-family: var(--font-display);
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .swatch-card .meta {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: flex; justify-content: space-between;
+  }
+  .swatch-card .hex {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Typography */
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: end;
+    gap: 32px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .type-row .spec {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .type-row .spec strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 6px;
+  }
+
+  /* Component cards */
+  .ex-grid {
+    display: grid;
+    gap: 24px;
+  }
+  .ex-grid.two { grid-template-columns: 1fr 1fr; }
+  .ex-grid.three { grid-template-columns: repeat(3, 1fr); }
+
+  .ex {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 24px;
+  }
+  .ex .ex-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 16px;
+    display: flex; justify-content: space-between;
+  }
+  .ex .ex-label code {
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 10px;
+    background: var(--paper-2);
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+  .ex .stack { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .ex .row   { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .ex.dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .ex.dark .ex-label { color: var(--light); }
+  .ex.dark .ex-label code { background: rgba(255,255,255,0.08); color: var(--paper); }
+
+  /* Spacing scale */
+  .space-row {
+    display: grid;
+    grid-template-columns: 120px 80px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .space-row .token {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .space-row .px {
+    font-family: 'SF Mono', Monaco, monospace;
+    color: var(--ink-soft);
+  }
+  .space-row .bar {
+    background: var(--accent);
+    height: 16px;
+  }
+
+  /* Icon grid */
+  .icons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .icon-card {
+    border: 1px solid var(--line);
+    padding: 18px;
+    text-align: center;
+    aspect-ratio: 1 / 1;
+    display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  }
+  .icon-card svg { margin: 0 auto; }
+  .icon-card .n {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* Code block */
+  .codeblock {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 20px;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 20px 0;
+    overflow-x: auto;
+  }
+  .codeblock .c { color: #6B7A5A; }   /* comment */
+  .codeblock .k { color: #F2C9BD; }   /* keyword */
+  .codeblock .v { color: var(--paper); }
+
+  /* DNA — brand mark */
+  .brand-dna {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 40px 0;
+  }
+  .brand-dna .stage {
+    background: var(--paper-2);
+    aspect-ratio: 4 / 3;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line);
+  }
+  .brand-dna .stage.dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .brand-dna .stage .brand-mark { font-size: 56px; }
+
+  @media (max-width: 880px) {
+    .ds-wrap { grid-template-columns: 1fr; gap: 24px; }
+    .ds-side { position: relative; top: 0; }
+    .colors { grid-template-columns: repeat(2, 1fr); }
+    .icons  { grid-template-columns: repeat(4, 1fr); }
+    .ex-grid.two, .ex-grid.three { grid-template-columns: 1fr; }
+    .type-row { grid-template-columns: 1fr; }
+    .brand-dna { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="ds-nav">
+  <a href="Sitemap.html" class="brand-mark">Ricami <span class="amp">&amp;</span> Legami <span style="font-style:italic; color: var(--mid); font-size: 13px; margin-left: 12px;">— Design System</span></a>
+  <div class="links">
+    <a href="#colors">Colori</a>
+    <a href="#type">Tipografia</a>
+    <a href="#space">Spacing</a>
+    <a href="#components">Componenti</a>
+    <a href="Sitemap.html">Sitemap ↗</a>
+  </div>
+</nav>
+
+<div class="ds-wrap">
+
+  <!-- Sidebar -->
+  <aside class="ds-side">
+    <h4>indice</h4>
+    <ul>
+      <li><a href="#brand">Brand mark</a></li>
+      <li><a href="#colors">Colori</a></li>
+      <li><a href="#type">Tipografia</a></li>
+      <li><a href="#space">Spacing &amp; layout</a></li>
+      <li><a href="#components">Componenti</a></li>
+      <li><a href="#icons">Iconografia</a></li>
+      <li><a href="#tokens">Code &amp; tokens</a></li>
+    </ul>
+    <h4 style="font-size: 16px; margin-top: 32px;">file</h4>
+    <ul>
+      <li><code style="font-family: 'SF Mono', monospace; font-size: 11px;">hi-fi-b.css</code></li>
+      <li><code style="font-family: 'SF Mono', monospace; font-size: 11px;">shop.css</code></li>
+      <li><code style="font-family: 'SF Mono', monospace; font-size: 11px;">checkout.css</code></li>
+      <li><code style="font-family: 'SF Mono', monospace; font-size: 11px;">interactions.css</code></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <header class="ds-head">
+      <span class="eyebrow muted">Design System · v 1.0</span>
+      <h1>I <em>princìpi</em>, in carta e inchiostro.</h1>
+      <p class="lede">
+        Tutti i token, le scale e i componenti che compongono Ricami &amp; Legami. Ispirato a Net-a-Porter — silenzioso, editoriale, italiano. Pensato per essere semplice da implementare e robusto da estendere.
+      </p>
+    </header>
+
+    <!-- ── BRAND ────────────────────────────────── -->
+    <section class="ds-section" id="brand">
+      <h2><span class="num">i</span> Brand mark</h2>
+      <p class="desc">Il logo combina Cormorant Garamond light per "Ricami" e "Legami" con una <em>e commerciale</em> in italico, in colore accento. Mai modificare le proporzioni; mai cambiare colore della "&amp;" — è la firma.</p>
+
+      <div class="brand-dna">
+        <div class="stage">
+          <div class="brand-mark">Ricami <span class="amp">&amp;</span> Legami</div>
+        </div>
+        <div class="stage dark">
+          <div class="brand-mark">Ricami <span class="amp" style="color: #F2C9BD;">&amp;</span> Legami</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── COLORI ───────────────────────────────── -->
+    <section class="ds-section" id="colors">
+      <h2><span class="num">ii</span> <em>Colori</em></h2>
+      <p class="desc">Una palette ridotta — un fondo caldo, un inchiostro near-black, un accento terracotta. Tutto il resto sono toni neutri di servizio.</p>
+
+      <div class="ds-subhead">Core</div>
+      <div class="colors">
+        <div class="swatch-card"><div class="chip" style="background: #F4F1EA"></div><div class="body"><div class="name">Paper</div><div class="meta"><span>--paper</span><span class="hex">#F4F1EA</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #1A1714"></div><div class="body"><div class="name">Ink</div><div class="meta"><span>--ink</span><span class="hex">#1A1714</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #9C3D2E"></div><div class="body"><div class="name">Accent · Terracotta</div><div class="meta"><span>--accent</span><span class="hex">#9C3D2E</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #EDE8DD"></div><div class="body"><div class="name">Paper 2 · Sand</div><div class="meta"><span>--paper-2</span><span class="hex">#EDE8DD</span></div></div></div>
+      </div>
+
+      <div class="ds-subhead">Neutri di servizio</div>
+      <div class="colors">
+        <div class="swatch-card"><div class="chip" style="background: #4A453F"></div><div class="body"><div class="name">Ink soft</div><div class="meta"><span>--ink-soft</span><span class="hex">#4A453F</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #8A8480"></div><div class="body"><div class="name">Mid</div><div class="meta"><span>--mid</span><span class="hex">#8A8480</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #D8D2C5"></div><div class="body"><div class="name">Light</div><div class="meta"><span>--light</span><span class="hex">#D8D2C5</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #E2DCCE"></div><div class="body"><div class="name">Line</div><div class="meta"><span>--line</span><span class="hex">#E2DCCE</span></div></div></div>
+      </div>
+
+      <div class="ds-subhead">Accent · varianti</div>
+      <div class="colors">
+        <div class="swatch-card"><div class="chip" style="background: #7A2D20"></div><div class="body"><div class="name">Accent deep</div><div class="meta"><span>--accent-deep</span><span class="hex">#7A2D20</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #F0E3DE"></div><div class="body"><div class="name">Accent soft</div><div class="meta"><span>--accent-soft</span><span class="hex">#F0E3DE</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #B5311E"></div><div class="body"><div class="name">Sale</div><div class="meta"><span>--sale</span><span class="hex">#B5311E</span></div></div></div>
+        <div class="swatch-card"><div class="chip" style="background: #E04A30"></div><div class="body"><div class="name">Error</div><div class="meta"><span>hardcoded</span><span class="hex">#E04A30</span></div></div></div>
+      </div>
+
+      <div style="background: var(--paper-2); padding: 20px 24px; margin-top: 32px; font-family: var(--font-display); font-size: 15px; color: var(--ink-soft); line-height: 1.55;">
+        <strong style="font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 8px; color: var(--ink); font-weight: 600;">Regola del colore</strong>
+        Un'unica direzione cromatica per pagina. L'<em style="color:var(--accent)">accento terracotta</em> compare solo in 3-4 punti per pagina (prezzo scontato, link CTA, e-commerciale del logo). Mai usato come fondo di una sezione intera — è una sottolineatura, non un grido.
+      </div>
+    </section>
+
+    <!-- ── TIPOGRAFIA ───────────────────────────── -->
+    <section class="ds-section" id="type">
+      <h2><span class="num">iii</span> <em>Tipografia</em></h2>
+      <p class="desc">Due famiglie. Cormorant Garamond come voce — display, prose, accent. Inter Tight come servizio — label, eyebrow, UI.</p>
+
+      <div class="ds-subhead">Display · Cormorant Garamond Light (300)</div>
+
+      <div class="type-row">
+        <div class="spec"><strong>H1 · Display</strong>clamp(48px, 6vw, 92px) / 0.98</div>
+        <h1 class="display h1" style="margin:0">Saldi <em>privati</em>.</h1>
+      </div>
+      <div class="type-row">
+        <div class="spec"><strong>H2 · Section</strong>clamp(32px, 3.6vw, 56px) / 1.04</div>
+        <h2 class="display h2" style="margin:0">Outfit <em>completo</em>, da € 2.113</h2>
+      </div>
+      <div class="type-row">
+        <div class="spec"><strong>H3 · Card title</strong>clamp(22px, 2vw, 32px) / 1.1</div>
+        <h3 class="display h3" style="margin:0">Il bianco, declinato <em>in cinque modi</em>.</h3>
+      </div>
+      <div class="type-row">
+        <div class="spec"><strong>Body · Prose</strong>18px / 1.5 · Cormorant 400</div>
+        <p class="body-prose" style="margin:0">Una selezione di pelletteria firmata, scelta dai nostri buyer tra le collezioni passate dei designer che amiamo. Sconti fino al 70%.</p>
+      </div>
+
+      <div class="ds-subhead">UI · Inter Tight</div>
+
+      <div class="type-row">
+        <div class="spec"><strong>Eyebrow</strong>10px · 500 · letter-spacing 0.22em · uppercase</div>
+        <div class="eyebrow">Saldi privati · Primavera Estate 26</div>
+      </div>
+      <div class="type-row">
+        <div class="spec"><strong>Label</strong>11px · 500 · letter-spacing 0.20em · uppercase</div>
+        <div style="font-family: var(--font-ui); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;">Aggiungi alla borsa</div>
+      </div>
+      <div class="type-row">
+        <div class="spec"><strong>Body · UI</strong>14px / 1.45 · Inter 400</div>
+        <div style="font-family: var(--font-ui); font-size: 14px;">Spedizione in Italia · EUR € · IT</div>
+      </div>
+      <div class="type-row">
+        <div class="spec"><strong>Caption</strong>11px / 1.4 · Inter 400 · color mid</div>
+        <div style="font-family: var(--font-ui); font-size: 11px; color: var(--mid);">Solo 2 pezzi rimasti in Medium</div>
+      </div>
+    </section>
+
+    <!-- ── SPACING ──────────────────────────────── -->
+    <section class="ds-section" id="space">
+      <h2><span class="num">iv</span> Spacing &amp; <em>layout</em></h2>
+      <p class="desc">Scala 8-base. Il sistema non usa custom property per lo spacing — i numeri sono usati direttamente nei CSS. Le ricorrenze sono qui sotto.</p>
+
+      <div class="ds-subhead">Scala</div>
+      <div>
+        <div class="space-row"><span class="token">xs</span><span class="px">8px</span><span class="bar" style="width:8px"></span></div>
+        <div class="space-row"><span class="token">sm</span><span class="px">12px</span><span class="bar" style="width:12px"></span></div>
+        <div class="space-row"><span class="token">md</span><span class="px">16px</span><span class="bar" style="width:16px"></span></div>
+        <div class="space-row"><span class="token">lg</span><span class="px">24px</span><span class="bar" style="width:24px"></span></div>
+        <div class="space-row"><span class="token">xl</span><span class="px">32px</span><span class="bar" style="width:32px"></span></div>
+        <div class="space-row"><span class="token">2xl</span><span class="px">48px</span><span class="bar" style="width:48px"></span></div>
+        <div class="space-row"><span class="token">3xl</span><span class="px">64px</span><span class="bar" style="width:64px"></span></div>
+        <div class="space-row"><span class="token">4xl · section</span><span class="px">96px</span><span class="bar" style="width:96px"></span></div>
+      </div>
+
+      <div class="ds-subhead">Container</div>
+      <div style="font-family: var(--font-display); font-size: 16px; color: var(--ink-soft); line-height: 1.6;">
+        <p style="margin: 8px 0;"><strong style="color:var(--ink); font-weight:500;">Max-width:</strong> <span style="font-family: 'SF Mono', monospace; font-size: 13px;">1280px</span> per checkout, sitemap, documenti. <span style="font-family: 'SF Mono', monospace; font-size: 13px;">none</span> per landing e shop (full-bleed con padding 32px).</p>
+        <p style="margin: 8px 0;"><strong style="color:var(--ink); font-weight:500;">Gutter desktop:</strong> <span style="font-family: 'SF Mono', monospace; font-size: 13px;">32px</span> · <strong style="color:var(--ink); font-weight:500;">mobile:</strong> <span style="font-family: 'SF Mono', monospace; font-size: 13px;">16px</span></p>
+        <p style="margin: 8px 0;"><strong style="color:var(--ink); font-weight:500;">Breakpoint mobile:</strong> <span style="font-family: 'SF Mono', monospace; font-size: 13px;">980px</span> (il design diventa mobile-first sotto).</p>
+      </div>
+
+      <div class="ds-subhead">Griglia prodotti</div>
+      <div style="font-family: var(--font-display); font-size: 16px; color: var(--ink-soft);">
+        Desktop default: <strong style="color: var(--accent); font-weight: 500;">4 colonne</strong> · gap 24px, row-gap 56px. Densa: 5 colonne. Mobile: 2 colonne, gap 12px.
+      </div>
+    </section>
+
+    <!-- ── COMPONENTI ───────────────────────────── -->
+    <section class="ds-section" id="components">
+      <h2><span class="num">v</span> <em>Componenti</em></h2>
+      <p class="desc">I mattoni del sistema. Stessa logica per tutta l'app: un colore, un peso, niente ombre se non strettamente necessarie.</p>
+
+      <div class="ds-subhead">Button</div>
+      <div class="ex-grid two">
+        <div class="ex">
+          <div class="ex-label">Default<code>.btn</code></div>
+          <div class="row">
+            <a href="#" class="btn">Scopri</a>
+            <a href="#" class="btn btn-solid">Aggiungi</a>
+            <a href="#" class="btn" style="opacity: 0.4; pointer-events: none;">Disabilitato</a>
+          </div>
+        </div>
+        <div class="ex dark">
+          <div class="ex-label">On dark<code>.btn-light</code></div>
+          <div class="row">
+            <a href="#" class="btn btn-light">Continua</a>
+            <a href="#" class="btn btn-solid" style="background: var(--accent); border-color: var(--accent);">Conferma</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Form fields</div>
+      <div class="ex-grid two">
+        <div class="ex">
+          <div class="ex-label">Field default<code>.field</code></div>
+          <div class="field" style="margin:0">
+            <label>Email</label>
+            <input type="email" value="anna.bianchi@email.it" />
+          </div>
+        </div>
+        <div class="ex">
+          <div class="ex-label">Field · errore<code>.field.error</code></div>
+          <div class="field error" style="margin:0">
+            <label>Numero carta</label>
+            <input type="text" value="" placeholder="•••• •••• •••• ••••" />
+            <span class="err-msg" style="display:block">Campo obbligatorio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Chips &amp; pills</div>
+      <div class="ex">
+        <div class="ex-label">Filter chips<code>.chip</code></div>
+        <div class="row">
+          <button class="chip active">Tutto</button>
+          <button class="chip">Abiti</button>
+          <button class="chip">Capispalla</button>
+          <button class="chip accent active">Solo saldi</button>
+          <span class="pill" style="background: var(--paper-2); padding: 7px 12px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; display: inline-flex; gap: 8px;">Nero <button style="background: none; border: none; cursor: pointer; padding: 0;">×</button></span>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Color swatches &amp; size pickers</div>
+      <div class="ex-grid two">
+        <div class="ex">
+          <div class="ex-label">Color swatch<code>.swatch</code></div>
+          <div class="swatch-row">
+            <span class="swatch on" style="background:#1A1714"></span>
+            <span class="swatch" style="background:#7A4A2E"></span>
+            <span class="swatch" style="background:#D8C8A8"></span>
+            <span class="swatch" style="background:#6B2E2E"></span>
+          </div>
+          <div style="margin-top: 14px;">
+            <div class="color-pick on" style="display: inline-flex;"><span class="dot" style="background:#1A1714"></span> Nero</div>
+            <div class="color-pick" style="display: inline-flex; margin-left: 8px;"><span class="dot" style="background:#7A4A2E"></span> Cuoio</div>
+          </div>
+        </div>
+        <div class="ex">
+          <div class="ex-label">Size picker<code>.size-grid</code></div>
+          <div class="size-grid" style="grid-template-columns: repeat(6, 1fr)">
+            <button>XS</button>
+            <button>S</button>
+            <button class="on">M</button>
+            <button>L</button>
+            <button class="off">XL</button>
+            <button>XXL</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Product card</div>
+      <div class="ex">
+        <div class="ex-label">Card prodotto<code>.card</code></div>
+        <div class="grid" style="--cols: 3; gap: 16px;">
+          <article class="card">
+            <span class="badge">Edit</span>
+            <div class="photo" style="background: var(--paper-2);"></div>
+            <div class="brand">Lemaire</div>
+            <div class="name">Croissant medium pelle nera</div>
+            <div class="price">
+              <span class="old">€ 1.200</span>
+              <span class="new">€ 720</span>
+              <span class="pct">−40%</span>
+            </div>
+          </article>
+          <article class="card">
+            <span class="badge sale">Solo 2</span>
+            <div class="photo" style="background: var(--paper-2);"></div>
+            <div class="brand">Khaite</div>
+            <div class="name">Maglia in cashmere</div>
+            <div class="price">
+              <span class="old">€ 1.420</span>
+              <span class="new">€ 710</span>
+              <span class="pct">−50%</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="photo" style="background: var(--paper-2);"></div>
+            <div class="brand">Toteme</div>
+            <div class="name">Trench oversize</div>
+            <div class="price">
+              <span class="old">€ 980</span>
+              <span class="new">€ 588</span>
+              <span class="pct">−40%</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Radio cards (checkout)</div>
+      <div class="ex">
+        <div class="ex-label">Opt card<code>.opt</code></div>
+        <div class="opt-row">
+          <label class="opt on">
+            <span class="radio"></span>
+            <span><div class="title">Standard</div><div class="meta">2–4 giorni · corriere SDA</div></span>
+            <span class="price free">Gratuita</span>
+          </label>
+          <label class="opt">
+            <span class="radio"></span>
+            <span><div class="title">Express</div><div class="meta">24h · ordini entro le 14:00 · DHL</div></span>
+            <span class="price">€ 9,90</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Tag &amp; badge</div>
+      <div class="ex">
+        <div class="ex-label">Badge prodotto<code>.badge</code></div>
+        <div class="row" style="gap: 20px;">
+          <span class="badge" style="position: relative; top: 0; left: 0;">Edit</span>
+          <span class="badge sale" style="position: relative; top: 0; left: 0;">Solo 1</span>
+          <span class="pct" style="background: var(--accent); color: var(--paper); padding: 4px 10px; font-size: 11px; letter-spacing: 0.1em;">−70%</span>
+          <span class="eyebrow" style="background: var(--ink); color: var(--paper); padding: 6px 12px;">Just in</span>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Toast</div>
+      <div class="ex" style="background: var(--paper-2);">
+        <div class="ex-label">Toast notifications<code>window.toast()</code></div>
+        <div class="stack" style="align-items: stretch;">
+          <div class="toast success" style="animation: none; position: relative;"><span class="icon">✓</span><div class="body"><strong>Aggiunto alla borsa</strong><span>Lemaire · Croissant medium</span></div><button class="action">Vedi borsa</button></div>
+          <div class="toast info" style="animation: none; position: relative;"><span class="icon" style="color: var(--paper)">i</span><div class="body"><strong>Codice ESTATE10 applicato</strong><span>Sconto del 10% sul subtotale</span></div></div>
+          <div class="toast error" style="animation: none; position: relative;"><span class="icon">!</span><div class="body"><strong>Errore</strong><span>Il pagamento non è andato a buon fine</span></div></div>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Cookie banner</div>
+      <div class="ex" style="background: var(--paper-2); padding: 32px;">
+        <div class="ex-label">Cookie consent<code>.cookie-banner</code></div>
+        <div class="cookie-banner" style="position: relative; left: 0; bottom: 0; animation: none; max-width: 100%;">
+          <h4>Un piccolo accordo</h4>
+          <p>Usiamo cookie tecnici e (con il tuo consenso) cookie di profilazione per migliorare la tua esperienza. <a href="#">Leggi tutto</a></p>
+          <div class="buttons">
+            <button class="btn btn-solid">Accetta tutti</button>
+            <button class="btn">Solo tecnici</button>
+            <button class="btn">Personalizza</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ICONS ────────────────────────────────── -->
+    <section class="ds-section" id="icons">
+      <h2><span class="num">vi</span> <em>Iconografia</em></h2>
+      <p class="desc">Set ridotto, line icons monocromatiche · stroke 1.4 · 16×16 viewBox. Niente fill, niente ombre, niente colore.</p>
+
+      <div class="icons">
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/></svg><div class="n">menu</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg><div class="n">search</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13.5s-5-3.2-5-7a3 3 0 0 1 5-2.2A3 3 0 0 1 13 6.5c0 3.8-5 7-5 7Z"/></svg><div class="n">heart</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h10l-1 8H4z"/><path d="M5 5V4a3 3 0 0 1 6 0v1"/></svg><div class="n">bag</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c0-2.8 2.2-5 5-5s5 2.2 5 5"/></svg><div class="n">user</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><polyline points="9,3 4,8 9,13"/></svg><div class="n">arrow-left</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><polyline points="7,3 12,8 7,13"/></svg><div class="n">arrow-right</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="4" y1="4" x2="12" y2="12"/><line x1="4" y1="12" x2="12" y2="4"/></svg><div class="n">close</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><polyline points="3,8 7,12 13,4"/></svg><div class="n">check</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg><div class="n">plus</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="3" y1="8" x2="13" y2="8"/></svg><div class="n">minus</div></div>
+        <div class="icon-card"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="10" height="9"/><path d="M5 7l3 3 3-5"/></svg><div class="n">shield</div></div>
+      </div>
+    </section>
+
+    <!-- ── CODE & TOKENS ────────────────────────── -->
+    <section class="ds-section" id="tokens">
+      <h2><span class="num">vii</span> Code &amp; <em>tokens</em></h2>
+      <p class="desc">Le CSS custom properties da copiare nel progetto Code. Tutto vive sotto <code style="font-family: 'SF Mono', monospace; font-size: 13px; background: var(--paper-2); padding: 2px 6px;">:root</code>.</p>
+
+      <div class="codeblock">
+<span class="c">/* Ricami &amp; Legami — design tokens */</span>
+<span class="k">:root</span> {
+  <span class="c">/* color */</span>
+  <span class="k">--paper</span>:        <span class="v">#F4F1EA</span>;
+  <span class="k">--paper-2</span>:      <span class="v">#EDE8DD</span>;
+  <span class="k">--ink</span>:          <span class="v">#1A1714</span>;
+  <span class="k">--ink-soft</span>:     <span class="v">#4A453F</span>;
+  <span class="k">--mid</span>:          <span class="v">#8A8480</span>;
+  <span class="k">--light</span>:        <span class="v">#D8D2C5</span>;
+  <span class="k">--line</span>:         <span class="v">#E2DCCE</span>;
+  <span class="k">--accent</span>:       <span class="v">#9C3D2E</span>;
+  <span class="k">--accent-deep</span>:  <span class="v">#7A2D20</span>;
+  <span class="k">--accent-soft</span>:  <span class="v">#F0E3DE</span>;
+  <span class="k">--sale</span>:         <span class="v">#B5311E</span>;
+
+  <span class="c">/* type */</span>
+  <span class="k">--font-display</span>: <span class="v">'Cormorant Garamond', Georgia, serif</span>;
+  <span class="k">--font-ui</span>:      <span class="v">'Inter Tight', system-ui, sans-serif</span>;
+}
+      </div>
+
+      <div class="ds-subhead">Google Fonts import</div>
+      <div class="codeblock">
+<span class="k">&lt;link</span> rel="preconnect" href="https://fonts.googleapis.com"<span class="k">&gt;</span>
+<span class="k">&lt;link</span> rel="preconnect" href="https://fonts.gstatic.com" crossorigin<span class="k">&gt;</span>
+<span class="k">&lt;link</span> href="https://fonts.googleapis.com/css2?<span class="v">family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap</span>" rel="stylesheet"<span class="k">&gt;</span>
+      </div>
+
+      <div class="ds-subhead">Note al dev</div>
+      <div style="background: var(--paper-2); padding: 20px 24px; font-family: var(--font-display); font-size: 15px; color: var(--ink-soft); line-height: 1.6;">
+        <p style="margin: 0 0 12px;">— <strong style="color:var(--ink); font-weight:500;">Niente Tailwind</strong> di default: il sistema è scritto a mano e ridotto. Se serve, mappare i token sopra in <code style="font-family: 'SF Mono', monospace; font-size: 13px;">tailwind.config.js</code>.</p>
+        <p style="margin: 0 0 12px;">— <strong style="color:var(--ink); font-weight:500;">Niente shadow</strong> diffuse. Solo ombre molto soffuse per drawer e modali (vedi <code style="font-family: 'SF Mono', monospace; font-size: 13px;">.drawer</code>, <code style="font-family: 'SF Mono', monospace; font-size: 13px;">.toast</code>).</p>
+        <p style="margin: 0 0 12px;">— <strong style="color:var(--ink); font-weight:500;">Niente border-radius</strong> tranne dove esplicito (drawer, swatch circles). Tutti i bottoni e card sono squadrati.</p>
+        <p style="margin: 0;">— <strong style="color:var(--ink); font-weight:500;">Transizioni</strong> brevi (150–240ms) con easing <code style="font-family: 'SF Mono', monospace; font-size: 13px;">cubic-bezier(.2,.7,.2,1)</code> per i grandi (drawer, modal) e <code style="font-family: 'SF Mono', monospace; font-size: 13px;">ease</code> standard per i piccoli (hover).</p>
+      </div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--ink); margin-top: 64px; padding-top: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px;">
+        <div>
+          <div class="brand-mark" style="font-size: 22px;">Ricami <span class="amp">&amp;</span> Legami</div>
+          <div style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-top: 8px;">
+            Design System v 1.0 · Maggio 2026
+          </div>
+        </div>
+        <div style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); text-align: right;">
+          Via Italia 61, 103 · 84047 Capaccio-Paestum (SA)<br/>
+          tel. 0828-1995903
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>

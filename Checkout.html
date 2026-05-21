@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Checkout · Ricami &amp; Legami</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hi-fi-b.css" />
+<link rel="stylesheet" href="shop.css" />
+<link rel="stylesheet" href="checkout.css" />
+<link rel="stylesheet" href="interactions.css" />
+<script src="image-slot.js"></script>
+</head>
+<body>
+
+<!-- Minimal chrome (no nav, no ribbon) -->
+<div class="checkout-chrome">
+  <a href="Carrello.html" class="back">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><polyline points="9,3 4,8 9,13"/></svg>
+    Torna alla borsa
+  </a>
+  <a href="Ricami &amp; Legami.html" class="brand-mark">Ricami <span class="amp">&amp;</span> Legami</a>
+  <div class="secure">🔒 Checkout sicuro · SSL</div>
+</div>
+
+<!-- Steps -->
+<div class="steps">
+  <div class="step done"><span class="num">i</span><span>Indirizzo</span></div>
+  <div class="sep done"></div>
+  <div class="step done"><span class="num">ii</span><span>Spedizione</span></div>
+  <div class="sep"></div>
+  <div class="step on"><span class="num">iii</span><span>Pagamento</span></div>
+</div>
+
+<!-- Layout -->
+<div class="checkout-wrap">
+  <main>
+
+    <!-- STEP 1 — Address (collapsed, filled) -->
+    <section class="co-step collapsed" id="step-1">
+      <div class="head">
+        <h2><span class="num">i</span> Indirizzo di spedizione</h2>
+        <a href="#" class="edit" data-edit="1">Modifica</a>
+      </div>
+      <div class="summary-line">
+        <strong style="color:var(--ink)">Anna Bianchi</strong> · Via Manzoni 14, 20121 Milano (MI) · +39 340 123 4567
+      </div>
+      <div class="body">
+        <div class="field-row">
+          <div class="field"><label>Nome</label><input type="text" value="Anna"/></div>
+          <div class="field"><label>Cognome</label><input type="text" value="Bianchi"/></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" value="anna.bianchi@email.it"/></div>
+        <div class="field"><label>Telefono</label><input type="tel" value="+39 340 123 4567"/></div>
+        <div class="field"><label>Indirizzo</label><input type="text" value="Via Manzoni 14"/></div>
+        <div class="field-row three">
+          <div class="field"><label>Città</label><input type="text" value="Milano"/></div>
+          <div class="field"><label>CAP</label><input type="text" value="20121"/></div>
+          <div class="field"><label>Prov.</label><input type="text" value="MI"/></div>
+        </div>
+        <div class="field"><label>Paese</label><select><option>Italia</option><option>Francia</option><option>Germania</option><option>Svizzera</option></select></div>
+        <div class="checkbox-row">
+          <input type="checkbox" checked id="addr-default"/>
+          <label for="addr-default">Usa questo come indirizzo predefinito · l'indirizzo di fatturazione coincide</label>
+        </div>
+        <div class="co-cta">
+          <button class="btn btn-solid" data-next="2">Continua a spedizione →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 — Shipping (collapsed, filled) -->
+    <section class="co-step collapsed" id="step-2">
+      <div class="head">
+        <h2><span class="num">ii</span> Metodo di spedizione</h2>
+        <a href="#" class="edit" data-edit="2">Modifica</a>
+      </div>
+      <div class="summary-line">
+        <strong style="color:var(--ink)">Standard</strong> · 2-4 giorni lavorativi · gratuita
+      </div>
+      <div class="body">
+        <div class="opt-row">
+          <label class="opt on">
+            <span class="radio"></span>
+            <span>
+              <div class="title">Standard</div>
+              <div class="meta">Consegna in 2–4 giorni lavorativi · corriere SDA</div>
+            </span>
+            <span class="price free">Gratuita</span>
+          </label>
+          <label class="opt">
+            <span class="radio"></span>
+            <span>
+              <div class="title">Express</div>
+              <div class="meta">Consegna in 24h · ordini entro le 14:00 · DHL</div>
+            </span>
+            <span class="price">€ 9,90</span>
+          </label>
+          <label class="opt">
+            <span class="radio"></span>
+            <span>
+              <div class="title">Ritiro in boutique</div>
+              <div class="meta">Capaccio-Paestum, Via Italia 61, 103 · pronto in 24h · gratuito</div>
+            </span>
+            <span class="price free">Gratuita</span>
+          </label>
+        </div>
+        <div class="co-cta">
+          <button class="btn btn-solid" data-next="3">Continua a pagamento →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 — Payment (open) -->
+    <section class="co-step" id="step-3">
+      <div class="head">
+        <h2><span class="num">iii</span> Metodo di pagamento</h2>
+      </div>
+      <div class="body">
+        <div class="opt-row" id="pay-methods">
+          <label class="opt on" data-method="card">
+            <span class="radio"></span>
+            <span>
+              <div class="title">Carta di credito o debito</div>
+              <div class="meta">Visa · MasterCard · American Express · Maestro</div>
+            </span>
+            <span class="pay-logos">VISA · MC · AMEX</span>
+          </label>
+          <label class="opt" data-method="paypal">
+            <span class="radio"></span>
+            <span>
+              <div class="title">PayPal</div>
+              <div class="meta">Verrai reindirizzato a PayPal per completare il pagamento</div>
+            </span>
+            <span class="pay-logos">PAYPAL</span>
+          </label>
+          <label class="opt" data-method="klarna">
+            <span class="radio"></span>
+            <span>
+              <div class="title">Klarna · 3 rate</div>
+              <div class="meta">3 rate da € 396 · senza interessi · prima rata oggi</div>
+            </span>
+            <span class="pay-logos">KLARNA</span>
+          </label>
+          <label class="opt" data-method="apple">
+            <span class="radio"></span>
+            <span>
+              <div class="title">Apple Pay</div>
+              <div class="meta">Touch ID o Face ID · disponibile su dispositivi Apple</div>
+            </span>
+            <span class="pay-logos">APPLE PAY</span>
+          </label>
+          <label class="opt" data-method="bonifico">
+            <span class="radio"></span>
+            <span>
+              <div class="title">Bonifico bancario</div>
+              <div class="meta">Ordine evaso al ricevimento del bonifico · 2-3 giorni lavorativi</div>
+            </span>
+            <span class="pay-logos">SEPA</span>
+          </label>
+        </div>
+
+        <!-- Card details (visible when card method selected) -->
+        <div id="card-fields" style="margin-top: 24px;">
+          <div class="field"><label>Numero carta</label><input type="text" placeholder="•••• •••• •••• ••••" value="4242 4242 4242 4242"/></div>
+          <div class="field-row">
+            <div class="field"><label>Intestatario</label><input type="text" value="Anna Bianchi"/></div>
+            <div class="field-row" style="grid-template-columns: 1fr 1fr;">
+              <div class="field"><label>Scadenza</label><input type="text" placeholder="MM/AA" value="04/29"/></div>
+              <div class="field"><label>CVC</label><input type="text" placeholder="•••" value="•••"/></div>
+            </div>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="save-card"/>
+            <label for="save-card">Salva questa carta per acquisti futuri</label>
+          </div>
+        </div>
+
+        <div class="checkbox-row" style="margin-top: 20px;">
+          <input type="checkbox" id="terms" checked/>
+          <label for="terms">Accetto i <a href="#" style="border-bottom:1px solid currentColor; color:var(--ink)">termini di vendita</a> e ho letto l'<a href="#" style="border-bottom:1px solid currentColor; color:var(--ink)">informativa privacy</a></label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="newsletter-co"/>
+          <label for="newsletter-co">Iscrivimi alla newsletter: anteprime, drop dei designer, sconti riservati</label>
+        </div>
+
+        <div class="co-cta">
+          <a href="Conferma.html" class="btn btn-solid" id="co-confirm">Conferma e paga · € 1.189</a>
+        </div>
+        <div style="margin-top: 14px; font-size: 11px; color: var(--mid); text-align: center;">
+          🔒 Pagamento crittografato SSL · i tuoi dati non vengono mai salvati sui nostri server
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUMMARY -->
+  <aside class="co-summary">
+    <h3>Il tuo ordine</h3>
+    <div class="items">
+      <div class="item">
+        <div class="thumb"><image-slot id="co-1" placeholder=""></image-slot><span class="qty">1</span></div>
+        <div>
+          <div class="brand">Lemaire</div>
+          <div class="name">Croissant medium pelle nera</div>
+        </div>
+        <div class="price">€ 720<span class="old">€ 1.200</span></div>
+      </div>
+      <div class="item">
+        <div class="thumb"><image-slot id="co-2" placeholder=""></image-slot><span class="qty">1</span></div>
+        <div>
+          <div class="brand">Toteme</div>
+          <div class="name">Trench oversize cammello</div>
+        </div>
+        <div class="price">€ 588<span class="old">€ 980</span></div>
+      </div>
+    </div>
+
+    <div class="row"><span>Subtotale</span><span>€ 1.308</span></div>
+    <div class="row save"><span>Promo ESTATE10</span><span>− € 131</span></div>
+    <div class="row muted"><span>Spedizione standard</span><span>Gratuita</span></div>
+    <div class="row muted"><span>Pre-autenticazione</span><span>€ 12</span></div>
+    <div class="row total"><span>Totale</span><span>€ 1.189</span></div>
+    <div class="promo">Hai risparmiato € 991 rispetto al prezzo originale.</div>
+
+    <div class="help">
+      <strong style="display:block; margin-bottom:8px; color:var(--ink); font-weight:600; font-size:11px; letter-spacing:0.22em; text-transform:uppercase;">Hai bisogno di aiuto?</strong>
+      Chiama il <a href="tel:+390828199590" style="color:var(--ink); border-bottom:1px solid currentColor;">0828-1995903</a> · Lun-Sab 9-19 · oppure <a href="#" style="color:var(--ink); border-bottom:1px solid currentColor;">scrivi in chat</a>.
+    </div>
+  </aside>
+</div>
+
+<!-- Mini footer -->
+<footer style="border-top: 1px solid var(--line); padding: 20px 32px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); display: flex; justify-content: space-between;">
+  <div>© 2026 Ricami &amp; Legami · Via Italia 61, 103 · 84047 Capaccio-Paestum (SA) · tel. 0828-1995903</div>
+  <div>VISA · MC · AMEX · PAYPAL · KLARNA · APPLE PAY</div>
+</footer>
+
+<script>
+// Step expand/collapse
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', (e) => {
+  e.preventDefault();
+  const next = b.dataset.next;
+  document.querySelectorAll('.co-step').forEach(s => s.classList.add('collapsed'));
+  document.getElementById('step-' + next).classList.remove('collapsed');
+  document.getElementById('step-' + next).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', (e) => {
+  e.preventDefault();
+  const i = b.dataset.edit;
+  document.querySelectorAll('.co-step').forEach(s => s.classList.add('collapsed'));
+  document.getElementById('step-' + i).classList.remove('collapsed');
+}));
+
+// Radio cards
+function bindOpts(container) {
+  container.querySelectorAll('.opt').forEach(o => o.addEventListener('click', (e) => {
+    container.querySelectorAll('.opt.on').forEach(x => x.classList.remove('on'));
+    o.classList.add('on');
+    // toggle card fields if method is card
+    if (container.id === 'pay-methods') {
+      document.getElementById('card-fields').style.display = o.dataset.method === 'card' ? '' : 'none';
+    }
+  }));
+}
+document.querySelectorAll('#step-2 .opt-row, #pay-methods').forEach(bindOpts);
+// Wrap card field divs so we can target them for validation
+(function() {
+  const cf = document.getElementById('card-fields');
+  if (!cf) return;
+  cf.querySelectorAll('input').forEach(inp => {
+    const wrap = inp.closest('.field');
+    if (!wrap) return;
+    if (!wrap.querySelector('.err-msg')) {
+      const err = document.createElement('span');
+      err.className = 'err-msg';
+      err.textContent = inp.type === 'email' ? "Inserisci un'email valida" : 'Campo obbligatorio';
+      wrap.appendChild(err);
+    }
+  });
+})();
+
+// Validate on confirm
+(function() {
+  const btn = document.getElementById('co-confirm');
+  const terms = document.getElementById('terms');
+  const cardFields = document.getElementById('card-fields');
+  if (!btn) return;
+  btn.addEventListener('click', (e) => {
+    // remove old banner
+    document.querySelector('.form-error-banner')?.remove();
+
+    const isCard = document.querySelector('#pay-methods .opt.on')?.dataset.method === 'card';
+    let errors = [];
+
+    // Clear previous errors
+    document.querySelectorAll('.field.error').forEach(f => f.classList.remove('error'));
+
+    if (isCard) {
+      cardFields.querySelectorAll('input').forEach(inp => {
+        const wrap = inp.closest('.field');
+        if (!inp.value.trim() || inp.value.includes('••')) {
+          wrap.classList.add('error');
+          errors.push(wrap.querySelector('label').textContent);
+        }
+      });
+    }
+
+    if (!terms.checked) {
+      errors.push('accettare i termini di vendita');
+    }
+
+    if (errors.length) {
+      e.preventDefault();
+      const banner = document.createElement('div');
+      banner.className = 'form-error-banner';
+      banner.innerHTML = `<span style="font-size:18px; line-height:1">!</span><div><strong>Verifica i dati</strong><br/>Per procedere devi: ${errors.map(x => x.toLowerCase()).join(' · ')}</div>`;
+      document.getElementById('step-3').querySelector('.body').insertBefore(banner, document.getElementById('pay-methods'));
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!terms.checked) terms.closest('.checkbox-row').style.color = '#E04A30';
+    }
+  });
+  terms?.addEventListener('change', () => {
+    if (terms.checked) terms.closest('.checkbox-row').style.color = '';
+  });
+})();
+</script>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

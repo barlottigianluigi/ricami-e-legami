@@ -1,0 +1,228 @@
+/* Wireframes — Ricami & Legami */
+
+:root {
+  --paper: #F4F1EA;
+  --ink: #1A1714;
+  --mid: #8A8480;
+  --light: #C9C3B7;
+  --rule: #1A1714;
+  --accent: #9C3D2E;        /* terracotta / oxblood — Italian editorial */
+  --accent-soft: #E8D5CE;
+}
+
+/* Wireframe primitives ---------------------------------------------- */
+
+.wf {
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+}
+
+/* handwritten annotation font */
+.hand {
+  font-family: 'Kalam', 'Caveat', cursive;
+  font-weight: 400;
+  color: var(--mid);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.hand-ink { color: var(--ink); }
+.hand-accent { color: var(--accent); }
+
+/* editorial / brand placeholder type */
+.editorial {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+.label {
+  font-family: 'Inter Tight', 'Helvetica Neue', sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  color: var(--ink);
+}
+.label-mid { color: var(--mid); }
+
+/* image / box placeholders */
+.box {
+  border: 1.5px solid var(--ink);
+  background: #ECE7DC;
+  position: relative;
+  overflow: hidden;
+}
+.box-dashed {
+  border: 1.5px dashed var(--ink);
+  background: transparent;
+}
+.box-light {
+  background: #EDE8DD;
+  border: 1px solid var(--light);
+}
+.box-img::before,
+.box-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-top: 1.5px solid var(--ink);
+  transform: rotate(0deg);
+  transform-origin: top left;
+}
+.box-img::before { transform: scaleY(1) rotate(0); border-top: none;
+  background: linear-gradient(to bottom right, transparent 49.4%, var(--ink) 49.6%, var(--ink) 50.4%, transparent 50.6%);
+}
+.box-img::after {
+  background: linear-gradient(to top right, transparent 49.4%, var(--ink) 49.6%, var(--ink) 50.4%, transparent 50.6%);
+}
+
+/* tiny placeholder text bars */
+.bar {
+  background: var(--ink);
+  height: 6px;
+  border-radius: 1px;
+}
+.bar-thin { height: 3px; background: var(--mid); }
+.bar-light { background: var(--light); }
+
+/* lines / rules */
+.rule { height: 1px; background: var(--ink); }
+.rule-soft { height: 1px; background: var(--light); }
+.rule-dashed {
+  height: 1px;
+  background-image: linear-gradient(to right, var(--ink) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+/* sketchy circle dot */
+.dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--ink);
+  display: inline-block;
+}
+
+/* annotation arrow */
+.anno {
+  position: absolute;
+  font-family: 'Kalam', cursive;
+  color: var(--accent);
+  font-size: 13px;
+  pointer-events: none;
+}
+.anno svg { display: block; }
+
+/* button shapes (wireframe) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--ink);
+  font-family: 'Inter Tight', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  background: transparent;
+  color: var(--ink);
+}
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-accent { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+/* page chrome shared parts ----------------------------------------- */
+
+.utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 32px;
+  border-bottom: 1px solid var(--light);
+  font-size: 10px;
+}
+.utility-bar .label { font-size: 9px; }
+
+.brand-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.brand-mark .amp { font-style: italic; color: var(--accent); }
+
+.nav-row {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px 0 18px;
+  font-family: 'Inter Tight', sans-serif;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+/* product card placeholder */
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.product .img {
+  aspect-ratio: 3 / 4;
+  background: #ECE7DC;
+  border: 1px solid var(--light);
+  position: relative;
+}
+.product .img::before,
+.product .img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.product .img::before {
+  background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--mid) 50%, transparent calc(50% + 0.5px));
+}
+.product .img::after {
+  background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--mid) 50%, transparent calc(50% + 0.5px));
+}
+.product .price {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.product .price .old {
+  text-decoration: line-through;
+  color: var(--mid);
+}
+.product .price .new {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* annotation badges — paperclips & post-its for the wireframe vibe */
+.note {
+  position: absolute;
+  background: #FFF8D6;
+  border: 1px solid #D8CB8A;
+  padding: 8px 12px;
+  font-family: 'Kalam', cursive;
+  font-size: 12px;
+  color: #5a4a1a;
+  max-width: 200px;
+  transform: rotate(-2deg);
+  box-shadow: 1px 2px 0 rgba(0,0,0,0.06);
+  z-index: 5;
+}
+.note.r { transform: rotate(2deg); }
+.note::after {
+  content: '';
+  position: absolute;
+  top: -6px; left: 10px;
+  width: 18px; height: 6px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 2px;
+}

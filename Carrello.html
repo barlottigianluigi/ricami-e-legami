@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Borsa · Ricami &amp; Legami</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hi-fi-b.css" />
+<link rel="stylesheet" href="shop.css" />
+<link rel="stylesheet" href="interactions.css" />
+<script src="image-slot.js"></script>
+<style>
+  .related .grid { --cols: 4; }
+</style>
+</head>
+<body>
+
+<div data-chrome="head"></div>
+
+<!-- breadcrumb -->
+<nav class="crumbs">
+  <a href="Ricami &amp; Legami.html">Home</a>
+  <span class="sep">/</span>
+  <span class="here">La tua borsa</span>
+</nav>
+
+<div class="cart-wrap">
+  <main>
+    <header class="cart-head">
+      <div class="eyebrow muted">Stai per acquistare</div>
+      <h1>La tua <em style="font-style:italic;color:var(--accent)">borsa</em>.</h1>
+      <div class="count">2 articoli · prezzo bloccato per 60 minuti</div>
+    </header>
+
+    <div class="cart-list">
+      <!-- item 1 -->
+      <article class="cart-row">
+        <div class="cart-thumb"><image-slot id="cart-1" placeholder=""></image-slot></div>
+        <div>
+          <div class="brand">Lemaire</div>
+          <div class="name">Croissant medium in pelle nera</div>
+          <div class="meta"><span>Colore: <strong>Nero</strong></span> <span>Misura: <strong>Medium</strong></span> <a href="#">Modifica</a></div>
+          <div class="qty">
+            <button>−</button><span>1</span><button>+</button>
+          </div>
+          <div class="links">
+            <a href="#">Sposta nella wishlist</a>
+            <a href="#">Rimuovi</a>
+          </div>
+        </div>
+        <div class="price-col">
+          <span class="new">€ 720</span>
+          <span class="old">€ 1.200</span>
+        </div>
+      </article>
+
+      <!-- item 2 -->
+      <article class="cart-row">
+        <div class="cart-thumb"><image-slot id="cart-2" placeholder=""></image-slot></div>
+        <div>
+          <div class="brand">Toteme</div>
+          <div class="name">Trench oversize in cotone</div>
+          <div class="meta"><span>Colore: <strong>Cammello</strong></span> <span>Taglia: <strong>IT 40</strong></span> <a href="#">Modifica</a></div>
+          <div class="qty">
+            <button>−</button><span>1</span><button>+</button>
+          </div>
+          <div class="links">
+            <a href="#">Sposta nella wishlist</a>
+            <a href="#">Rimuovi</a>
+          </div>
+        </div>
+        <div class="price-col">
+          <span class="new">€ 588</span>
+          <span class="old">€ 980</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Gift options -->
+    <div class="gift-row">
+      <div>
+        <strong>Confezione regalo</strong>
+        <span style="color:var(--mid)">Box in cartone certificato FSC, nastro in cotone, biglietto manoscritto. Gratis.</span>
+      </div>
+      <label style="display:inline-flex; gap:8px; align-items:center;">
+        <input type="checkbox"> <span style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase;">Aggiungi</span>
+      </label>
+    </div>
+    <div class="gift-row">
+      <div>
+        <strong>Pre-autenticazione</strong>
+        <span style="color:var(--mid)">Verifica capo per capo prima della spedizione. +€ 12.</span>
+      </div>
+      <label style="display:inline-flex; gap:8px; align-items:center;">
+        <input type="checkbox" checked> <span style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase;">Inclusa</span>
+      </label>
+    </div>
+
+    <!-- Promo code -->
+    <div class="cart-promo">
+      <h4>Hai un codice promozionale?</h4>
+      <div class="form">
+        <input type="text" placeholder="Inserisci codice" value="ESTATE10" />
+        <button>Applica</button>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color: var(--accent)">✓ Codice ESTATE10 applicato — sconto del 10% sul subtotale</div>
+    </div>
+  </main>
+
+  <!-- Summary -->
+  <aside class="summary">
+    <h3>Riepilogo ordine</h3>
+    <div class="row"><span>Subtotale (2 articoli)</span><span>€ 2.180</span></div>
+    <div class="row save"><span>Sconto outlet</span><span>− € 872</span></div>
+    <div class="row save"><span>Promo ESTATE10</span><span>− € 131</span></div>
+    <div class="row muted"><span>Spedizione</span><span>Gratuita</span></div>
+    <div class="row muted"><span>Pre-autenticazione</span><span>€ 12</span></div>
+    <div class="row total"><span>Totale</span><span>€ 1.189</span></div>
+
+    <div style="font-size:11px; color:var(--accent); margin-top: 10px; letter-spacing: 0.04em;">
+      Hai risparmiato € 991 rispetto al prezzo originale.
+    </div>
+
+    <div style="background: var(--paper-2); padding: 12px 14px; margin-top: 18px; font-size: 12px; color: var(--ink-soft); line-height: 1.5;">
+      Oppure paga in 3 rate da <strong>€ 396</strong> con Klarna · senza interessi
+    </div>
+
+    <a href="Checkout.html" class="btn btn-solid">Procedi al checkout</a>
+    <a href="Borse.html" style="display:block; text-align:center; margin-top: 14px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid currentColor; width: max-content; padding-bottom: 2px; margin-left: auto; margin-right: auto;">
+      ← Continua lo shopping
+    </a>
+
+    <div class="secure">🔒 Checkout sicuro · SSL</div>
+    <div class="pays">VISA · MC · AMEX · PAYPAL · KLARNA · APPLE PAY</div>
+  </aside>
+</div>
+
+<!-- Potrebbe interessarti -->
+<section class="section related" style="padding-top: 32px;">
+  <div class="section-head-center">
+    <span class="eyebrow muted">Potrebbe interessarti</span>
+    <h2 class="display h2">Altri capi <em>nella tua taglia</em>.</h2>
+  </div>
+  <div class="grid" id="cart-related" style="padding: 0 32px;"></div>
+</section>
+
+<div data-chrome="foot"></div>
+
+<script>
+(function() {
+  // qty controls
+  document.querySelectorAll('.qty').forEach(q => {
+    const span = q.querySelector('span');
+    q.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+      let n = parseInt(span.textContent, 10);
+      n = Math.max(1, n + (i === 0 ? -1 : 1));
+      span.textContent = n;
+    }));
+  });
+
+  // related products
+  const related = [
+    { brand:'Khaite', name:'Maglia in cashmere', old:1420, sale:710, pct:50 },
+    { brand:'Jil Sander', name:'Camicia seta avorio', old:720, sale:360, pct:50 },
+    { brand:'Marni', name:'Maxi cardigan a righe', old:1280, sale:640, pct:50 },
+    { brand:'Loewe', name:'Mocassini in pelle', old:790, sale:474, pct:40 },
+  ];
+  const eur = (n) => `€ ${n.toLocaleString('it-IT')}`;
+  document.getElementById('cart-related').innerHTML = related.map((p,i) => `
+    <article class="card">
+      <button class="wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 13.5s-5-3.2-5-7a3 3 0 0 1 5-2.2A3 3 0 0 1 13 6.5c0 3.8-5 7-5 7Z"/></svg></button>
+      <a href="Prodotto.html"><div class="photo"><image-slot id="cr-${i}" placeholder=""></image-slot></div></a>
+      <div class="brand">${p.brand}</div>
+      <a href="Prodotto.html"><div class="name">${p.name}</div></a>
+      <div class="price"><span class="old">${eur(p.old)}</span> <span class="new">${eur(p.sale)}</span> <span class="pct">−${p.pct}%</span></div>
+    </article>
+  `).join('');
+})();
+</script>
+<script src="chrome.js"></script>
+<script src="interactions.js"></script>
+</body>
+</html>

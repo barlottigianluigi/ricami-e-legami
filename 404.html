@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>404 · Pagina non trovata · Ricami &amp; Legami</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hi-fi-b.css" />
+<link rel="stylesheet" href="shop.css" />
+<link rel="stylesheet" href="interactions.css" />
+<script src="image-slot.js"></script>
+<style>
+  .related .grid { --cols: 4; }
+</style>
+</head>
+<body>
+
+<div data-chrome="head"></div>
+
+<section class="four-oh-four">
+  <p class="big-number">404</p>
+  <h1>Questa pagina si è <em style="font-style:italic; color:var(--accent)">persa</em> tra i cassetti.</h1>
+  <p>L'indirizzo che hai digitato non esiste, o forse l'articolo che cercavi è stato venduto (siamo un outlet, capita). Riprova da qui:</p>
+
+  <div style="max-width: 420px; margin: 0 auto;">
+    <form style="display: flex; border-bottom: 1px solid var(--ink); padding-bottom: 8px;">
+      <input type="text" placeholder="Cerca un brand, un capo, un colore…" style="flex:1; border: none; background: transparent; padding: 10px 4px; font-family: var(--font-display); font-size: 18px; outline: none; color: var(--ink);"/>
+      <button style="background: none; border: none; padding: 4px 8px; cursor: pointer; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;">Cerca →</button>
+    </form>
+  </div>
+
+  <div class="suggestions">
+    <a href="Ricami &amp; Legami.html">↪ Torna alla home</a>
+    <a href="Borse.html">Borse</a>
+    <a href="#">Abbigliamento</a>
+    <a href="#">Tutti i designer</a>
+  </div>
+</section>
+
+<!-- Continua a esplorare -->
+<section class="section related" style="background: var(--paper-2); padding: 64px 32px; margin-top: 64px;">
+  <div class="section-head-center">
+    <span class="eyebrow muted">Mentre sei qui</span>
+    <h2 class="display h2">I capi del momento.</h2>
+  </div>
+  <div class="grid" id="grid-404" style="padding: 0 32px; max-width: 1280px; margin: 0 auto;"></div>
+</section>
+
+<div data-chrome="foot"></div>
+
+<script>
+(function() {
+  const products = [
+    { brand:'Khaite', name:'Maglia in cashmere', old:1420, sale:710, pct:50 },
+    { brand:'Lemaire', name:'Croissant pelle', old:1200, sale:720, pct:40 },
+    { brand:'Toteme', name:'Trench oversize', old:980, sale:588, pct:40 },
+    { brand:'Loewe', name:'Mocassini in pelle', old:790, sale:474, pct:40 },
+  ];
+  const eur = (n) => `€ ${n.toLocaleString('it-IT')}`;
+  document.getElementById('grid-404').innerHTML = products.map((p,i) => `
+    <article class="card">
+      <button class="wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 13.5s-5-3.2-5-7a3 3 0 0 1 5-2.2A3 3 0 0 1 13 6.5c0 3.8-5 7-5 7Z"/></svg></button>
+      <a href="Prodotto.html"><div class="photo"><image-slot id="g4-${i}" placeholder=""></image-slot></div></a>
+      <div class="brand">${p.brand}</div>
+      <a href="Prodotto.html"><div class="name">${p.name}</div></a>
+      <div class="price"><span class="old">${eur(p.old)}</span> <span class="new">${eur(p.sale)}</span> <span class="pct">−${p.pct}%</span></div>
+    </article>
+  `).join('');
+})();
+</script>
+<script src="chrome.js"></script>
+<script src="interactions.js"></script>
+</body>
+</html>
